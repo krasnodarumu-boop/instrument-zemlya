@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Инструменты для инвентаризации виноградников</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: #f0f2f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .app-header {
+            background: white;
+            padding: 20px 28px;
+            border-bottom: 1px solid #e2e8e2;
+        }
+
+        .app-header h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2a5e2a;
+        }
+
+        .app-header p {
+            color: #6b8c5c;
+            margin-top: 6px;
+            font-size: 0.85rem;
+        }
+
+        .tabs-bar {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #e2e8e2;
+            flex-wrap: wrap;
+            padding: 0 12px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #5a7a4e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .tab-btn:hover {
+            background: #f0f7ec;
+            color: #2d6a2b;
+        }
+
+        .tab-btn.active {
+            color: #1a6b18;
+            background: #f0f7ec;
+            border-bottom: 2px solid #2d8c2a;
+        }
+
+        .tab-pane {
+            display: none;
+            background: white;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .tool-container {
+            padding: 20px;
+        }
+
+        .tool-iframe {
+            width: 100%;
+            min-height: 750px;
+            border: 1px solid #e2e8e2;
+            border-radius: 16px;
+            background: white;
+        }
+
+        .app-footer {
+            background: #fafcfa;
+            padding: 12px 24px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #8aa87d;
+            border-top: 1px solid #e2e8e2;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .tab-btn { padding: 10px 16px; font-size: 0.8rem; }
+            .app-header { padding: 16px 20px; }
+            .app-header h1 { font-size: 1.2rem; }
+            .tool-container { padding: 12px; }
+            .tool-iframe { min-height: 550px; }
+        }
+    </style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="app-container">
+    <div class="app-header">
+        <h1>📋 Инструменты для инвентаризации виноградников Отдел земельного надзора</h1>
+        <p>Акт инвентаризации | План-схема участка | Агрокалькулятор | Карта виноградников</p>
+    </div>
+
+    <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="tab-act">📄 Акт инвентаризации</button>
+        <button class="tab-btn" data-tab="tab-schema">🗺️ План-схема участка</button>
+        <button class="tab-btn" data-tab="tab-calc">🧮 Агрокалькулятор</button>
+        <button class="tab-btn" data-tab="tab-map">📍 Карта виноградников</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: АКТ ИНВЕНТАРИЗАЦИИ -->
+    <div id="tab-act" class="tab-pane active">
+        <div class="tool-container">
+            <iframe class="tool-iframe" src="akt.html"></iframe>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 2: ПЛАН-СХЕМА УЧАСТКА -->
+    <div id="tab-schema" class="tab-pane">
+        <div class="tool-container">
+            <iframe class="tool-iframe" src="plan.html"></iframe>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 3: АГРОКАЛЬКУЛЯТОР -->
+    <div id="tab-calc" class="tab-pane">
+        <div class="tool-container">
+            <iframe class="tool-iframe" src="dlina.html"></iframe>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 4: КАРТА ВИНОГРАДНИКОВ -->
+    <div id="tab-map" class="tab-pane">
+        <div class="tool-container">
+            <iframe class="tool-iframe" src="map.html"></iframe>
+        </div>
+    </div>
+
+    <div class="app-footer">
+        <span>📌 Все инструменты работают независимо | Данные сохраняются в браузере</span>
+    </div>
+</div>
+
+<script>
+    // Переключение вкладок
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>

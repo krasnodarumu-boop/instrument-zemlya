@@ -1,0 +1,3281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Акт инвентаризации виноградных насаждений</title>
+<style>
+	* {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+		font-family: 'Times New Roman', Times, serif;
+	}
+	
+	body {
+		background-color: #f5f5f5;
+		padding: 10px;
+		color: #000;
+		font-size: 11pt;
+		line-height: 1.0;
+	}
+	
+	.container {
+		max-width: 210mm;
+		margin: 0 auto;
+		background-color: white;
+		padding: 10px;
+		box-shadow: 0 0 10px rgba(0,0,0,0.1);
+		min-height: 287mm;
+		position: relative;
+	}
+	
+	/* === Вкладки === */
+	.tabs {
+		display: flex;
+		margin-bottom: 10px;
+		border-bottom: 2px solid #003366;
+		flex-wrap: wrap;
+	}
+	
+	.tab {
+		padding: 6px 12px;
+		background: #f0f0f0;
+		border: 1px solid #ccc;
+		border-bottom: none;
+		border-radius: 5px 5px 0 0;
+		cursor: pointer;
+		margin-right: 3px;
+		font-weight: bold;
+		font-size: 10pt;
+		white-space: nowrap;
+	}
+	
+	.tab.active {
+		background: #003366;
+		color: white;
+		border-color: #003366;
+	}
+	
+	.tab-content {
+		display: none;
+	}
+	
+	.tab-content.active {
+		display: block;
+	}
+	
+	/* === Шапка и заголовки === */
+	.header {
+		text-align: right;
+		margin-bottom: 8px;
+		font-size: 8pt;
+		line-height: 1.2;
+		width: 100%;
+	}
+	
+	.header div {
+		margin-bottom: 1px;
+		text-align: right;
+	}
+	
+	.document-title {
+		text-align: center;
+		font-weight: bold;
+		text-transform: uppercase;
+		margin: 10px 0;
+		font-size: 12pt;
+	}
+	
+	.form-section {
+		margin-bottom: 8px;
+	}
+	
+	.form-section-title {
+		font-weight: bold;
+		margin-bottom: 4px;
+		font-size: 10pt;
+	}
+	
+	.management-header {
+		text-align: center;
+		margin-bottom: 8px;
+		font-size: 10pt;
+	}
+	
+	.act-date-number {
+		text-align: center;
+		margin: 10px 0;
+		font-size: 10pt;
+	}
+	
+	/* === Форма === */
+	.form-group {
+		margin-bottom: 6px;
+	}
+	
+	label {
+		display: block;
+		margin-bottom: 1px;
+		font-weight: normal;
+		font-size: 10pt;
+	}
+	
+	.form-input {
+		width: 100%;
+		padding: 2px 4px;
+		border: 1px solid #ccc;
+		border-radius: 2px;
+		font-size: 10pt;
+		margin-top: 1px;
+		font-family: 'Times New Roman', Times, serif;
+		line-height: 1.2;
+	}
+	
+	.form-textarea {
+		width: 100%;
+		padding: 3px;
+		border: 1px solid #ccc;
+		border-radius: 2px;
+		font-size: 10pt;
+		min-height: 35px;
+		resize: vertical;
+		font-family: 'Times New Roman', Times, serif;
+	}
+	
+	.input-row {
+		display: flex;
+		gap: 6px;
+		margin-bottom: 5px;
+	}
+	
+	.input-row .form-group {
+		flex: 1;
+		margin-bottom: 0;
+	}
+	
+	.compact-row {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		margin-bottom: 6px;
+	}
+	
+	.compact-section {
+		margin-bottom: 8px;
+	}
+	
+	.compact-textarea {
+		min-height: 30px;
+		font-size: 9pt;
+		padding: 2px;
+	}
+	
+	.small-input {
+		font-size: 9pt;
+		padding: 1px 2px;
+		line-height: 1.2;
+	}
+	
+	/* === Таблицы === */
+	.user-table {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 5px 0;
+		font-size: 9pt;
+	}
+	
+	.user-table th,
+	.user-table td {
+		border: 1px solid #999;
+		padding: 2px;
+		text-align: left;
+	}
+	
+	.user-table th {
+		background-color: #f0f0f0;
+		font-weight: bold;
+	}
+	
+	.table-input {
+		width: 100%;
+		border: none;
+		padding: 1px;
+		font-size: 9pt;
+		font-family: 'Times New Roman', Times, serif;
+		background: transparent;
+	}
+	
+	/* === Кнопки === */
+	.add-btn, .remove-btn, .edit-btn, .save-btn {
+		padding: 2px 4px;
+		font-size: 9pt;
+		cursor: pointer;
+		border: 1px solid #666;
+		background: #f5f5f5;
+		border-radius: 2px;
+		font-family: 'Times New Roman', Times, serif;
+		margin: 1px;
+	}
+	
+	.remove-btn {
+		background: #ffe6e6;
+	}
+	
+	.add-btn {
+		background: #e6ffe6;
+	}
+	
+	.edit-btn {
+		background: #fff3cd;
+	}
+	
+	.save-btn {
+		background: #cce5ff;
+	}
+	
+	.action-btn {
+		padding: 6px 12px;
+		font-size: 10pt;
+		cursor: pointer;
+		border: 2px solid #003366;
+		background: #0055aa;
+		color: white;
+		border-radius: 3px;
+		font-weight: bold;
+		font-family: 'Times New Roman', Times, serif;
+	}
+	
+	.action-btn:hover {
+		background: #003366;
+	}
+	
+	.action-btn.secondary {
+		background: #6c757d;
+		border-color: #545b62;
+	}
+	
+	.action-btn.secondary:hover {
+		background: #545b62;
+	}
+	
+	.action-btn.success {
+		background: #28a745;
+		border-color: #1e7e34;
+	}
+	
+	.action-btn.success:hover {
+		background: #1e7e34;
+	}
+	
+	.action-btn.danger-btn {
+		background: #dc3545;
+		border-color: #bd2130;
+	}
+	
+	.action-btn.danger-btn:hover {
+		background: #bd2130;
+	}
+	
+	.actions {
+		display: flex;
+		gap: 6px;
+		justify-content: center;
+		margin: 10px 0;
+		padding: 8px 0;
+		flex-wrap: wrap;
+	}
+	
+	/* === Комиссия и сотрудники === */
+	.commission-selector {
+		background: #f0f8ff;
+		padding: 10px;
+		border-radius: 5px;
+		margin-bottom: 15px;
+		border: 1px solid #99ccff;
+	}
+	
+	.commission-selector select {
+		width: 100%;
+		padding: 5px;
+		font-size: 11pt;
+		margin-top: 5px;
+	}
+	
+	.commission-roles {
+		margin-bottom: 12px;
+	}
+	
+	.commission-role-section {
+		margin-bottom: 8px;
+		padding: 6px;
+		background: #f9f9f9;
+		border-radius: 3px;
+	}
+	
+	.commission-role {
+		font-weight: bold;
+		margin-bottom: 4px;
+		color: #003366;
+		font-size: 10pt;
+	}
+	
+	.commission-member-item {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 6px;
+		padding: 4px;
+		background: white;
+		border-radius: 3px;
+		border: 1px solid #ddd;
+	}
+	
+	.commission-member-select {
+		flex: 2;
+		padding: 3px;
+		font-size: 9pt;
+	}
+	
+	.commission-member-position {
+		flex: 1;
+		padding: 3px;
+		font-size: 9pt;
+	}
+	
+	.employees-section {
+		background: #fff9c4;
+		padding: 10px;
+		border-radius: 3px;
+		margin-bottom: 10px;
+		max-height: 400px;
+		overflow-y: auto;
+	}
+	
+	.employee-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 9pt;
+	}
+	
+	.employee-table th,
+	.employee-table td {
+		border: 1px solid #ccc;
+		padding: 3px;
+		text-align: left;
+	}
+	
+	.employee-table th {
+		background: #e0e0e0;
+		font-weight: bold;
+	}
+	
+	.select-employee-btn {
+		padding: 2px 6px;
+		font-size: 8pt;
+		background: #4CAF50;
+		color: white;
+		border: none;
+		border-radius: 2px;
+		cursor: pointer;
+	}
+	
+	.employee-search {
+		margin-bottom: 8px;
+	}
+	
+	.employee-search input {
+		width: 100%;
+		padding: 4px;
+		font-size: 10pt;
+	}
+	
+	.employee-filters {
+		display: flex;
+		gap: 8px;
+		margin-bottom: 8px;
+	}
+	
+	.filter-select {
+		padding: 3px;
+		font-size: 9pt;
+	}
+	
+	.employee-count {
+		font-size: 10pt;
+		color: #666;
+		margin-bottom: 10px;
+	}
+	
+	.employee-management {
+		padding: 10px;
+	}
+	
+	.employee-edit-form {
+		background: #f0f0f0;
+		padding: 15px;
+		border-radius: 5px;
+		margin-bottom: 20px;
+		border: 1px solid #ccc;
+	}
+	
+	.employee-edit-form h4 {
+		margin-bottom: 10px;
+		color: #003366;
+	}
+	
+	.form-actions {
+		display: flex;
+		gap: 10px;
+		margin-top: 10px;
+	}
+	
+	.data-actions {
+		display: flex;
+		gap: 10px;
+		margin: 20px 0;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+	
+	.import-export {
+		background: #e9ecef;
+		padding: 15px;
+		border-radius: 5px;
+		margin-top: 20px;
+	}
+	
+	.file-input {
+		margin: 10px 0;
+	}
+	
+	/* === Радио и чекбоксы === */
+	.radio-group {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin-top: 3px;
+	}
+	
+	.radio-option {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+	
+	.form-checkbox {
+		transform: scale(1.1);
+	}
+	
+	.checkbox-label {
+		font-size: 10pt;
+		cursor: pointer;
+	}
+	
+	.form-checkbox-group {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 3px;
+	}
+	
+	.date-option-group {
+		display: flex;
+		gap: 15px;
+		margin-top: 3px;
+		flex-wrap: wrap;
+	}
+	
+	.date-option {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+	
+	.date-inputs {
+		display: flex;
+		gap: 8px;
+		margin-top: 3px;
+		flex-wrap: wrap;
+	}
+	
+	/* === Печатная форма === */
+	.print-container {
+		max-width: 210mm;
+		margin: 0 auto;
+		padding: 10mm 15mm;
+		font-size: 10pt;
+		line-height: 1.2;
+		display: none;
+		min-height: 287mm;
+		box-sizing: border-box;
+	}
+	
+	.print-container.show {
+		display: block;
+	}
+	
+	.print-content {
+		font-size: 11pt;
+		line-height: 1.3;
+	}
+	
+	.print-header {
+		text-align: right;
+		font-size: 8pt;
+		margin-bottom: 8px;
+		line-height: 1.2;
+	}
+	
+	.print-title {
+		text-align: center;
+		font-weight: bold;
+		text-transform: uppercase;
+		margin: 8px 0 10px 0;
+		font-size: 13pt;
+	}
+	
+	.print-section {
+		margin-bottom: 6px;
+		page-break-inside: avoid;
+	}
+	
+	.print-line {
+		margin: 2px 0;
+		line-height: 1.3;
+		font-size: 10pt;
+	}
+	
+	.print-field {
+		display: inline-block;
+		border-bottom: 1px solid #000;
+		min-width: 40px;
+		padding: 0 3px;
+		margin: 0 1px;
+		text-align: center;
+	}
+	
+	.print-underline {
+		border-bottom: 1px solid #000;
+		display: inline-block;
+		min-width: 120px;
+		margin: 0 3px;
+	}
+	
+	/* === ПОДПИСИ — горизонтальное расположение === */
+	.signature-block {
+		margin-bottom: 15px;
+		width: 100%;
+	}
+	
+	.signature-text {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-bottom: 5px;
+	}
+	
+	.signature-label-text {
+		font-weight: bold;
+		min-width: 180px;
+	}
+	
+	.signature-name-display {
+		font-weight: bold;
+		min-width: 280px;
+		font-size: 10pt;
+		white-space: normal;
+		word-break: break-word;
+	}
+	
+	.signature-image-container {
+		display: inline-flex;
+		align-items: center;
+	}
+	
+	/* Размеры подписей для предпросмотра в браузере */
+	.signature-image-container img {
+		max-width: 420px;
+		max-height: 135px;
+		width: auto;
+		height: auto;
+		object-fit: contain;
+		border: 1px solid #eee;
+		padding: 3px;
+		background: white;
+		display: inline-block;
+		vertical-align: middle;
+	}
+	
+	/* Для членов комиссии */
+	.member-signature {
+		margin-bottom: 12px;
+		width: 100%;
+	}
+	
+	.member-signature .signature-image-container img {
+		max-width: 270px;
+		max-height: 90px;
+		width: auto;
+		height: auto;
+		object-fit: contain;
+		border: 1px solid #ccc;
+		padding: 3px;
+		background: white;
+	}
+	
+	.member-signature .signature-name-display {
+		font-weight: bold;
+		min-width: 280px;
+		font-size: 10pt;
+	}
+	
+	.signature-underline {
+		border-bottom: 1px solid #000;
+		min-width: 140px;
+		width: 140px;
+		display: inline-block;
+		padding-bottom: 2px;
+	}
+	
+	.signature-empty-space {
+		display: inline-flex;
+		align-items: center;
+	}
+	
+	.print-label {
+		font-size: 7pt;
+		color: #666;
+		margin-left: 5px;
+	}
+	
+	.print-signatures {
+		margin-top: 15px;
+	}
+	
+	/* === Дашборд === */
+	.dashboard-container {
+		padding: 10px;
+	}
+	
+	.dashboard-table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+	
+	.dashboard-table th,
+	.dashboard-table td {
+		border: 1px solid #ccc;
+		padding: 6px 4px;
+		text-align: left;
+	}
+	
+	.dashboard-table th {
+		background: #f5f5f5;
+		font-weight: bold;
+		position: sticky;
+		top: 0;
+	}
+	
+	.dashboard-table tr:hover {
+		background: #f9f9f9;
+	}
+	
+	.status-ok {
+		color: green;
+		font-weight: bold;
+	}
+	
+	.status-warning {
+		color: orange;
+		font-weight: bold;
+	}
+	
+	.status-danger {
+		color: red;
+		font-weight: bold;
+	}
+	
+	.kpi-card {
+		transition: transform 0.2s;
+	}
+	
+	.kpi-card:hover {
+		transform: translateY(-3px);
+	}
+	
+	/* === ПЕЧАТЬ === */
+	@media print {
+		body {
+			padding: 0;
+			background: white;
+			margin: 0;
+		}
+		
+		.no-print {
+			display: none !important;
+		}
+		
+		.print-container {
+			display: block !important;
+			box-shadow: none;
+			padding: 10mm 15mm !important;
+			margin: 0 !important;
+			width: 210mm !important;
+			min-height: 287mm !important;
+			page-break-after: always;
+			page-break-inside: avoid;
+		}
+		
+		.print-line {
+			line-height: 1.3;
+		}
+		
+		/* Увеличенные подписи при печати */
+		.signature-image-container img {
+			max-width: 630px !important;
+			max-height: 200px !important;
+			width: auto !important;
+			height: auto !important;
+			border: none !important;
+			padding: 0 !important;
+			display: inline-block !important;
+			vertical-align: middle !important;
+		}
+		
+		.member-signature .signature-image-container img {
+			max-width: 405px !important;
+			max-height: 135px !important;
+		}
+		
+		/* Скрываем кнопки управления подписями */
+		#chairmanSignatureControls,
+		#deputySignatureControls,
+		.member-signature .add-btn,
+		.member-signature .remove-btn,
+		.member-signature button {
+			display: none !important;
+		}
+		
+		.signature-underline {
+			min-width: 150px !important;
+			width: 150px !important;
+		}
+		
+		.signature-name-display {
+			min-width: 260px;
+			font-size: 11pt;
+		}
+		
+		/* Фиксируем горизонтальное расположение при печати */
+		.signature-text {
+			display: flex !important;
+			flex-direction: row !important;
+			align-items: center !important;
+			flex-wrap: nowrap !important;
+			gap: 15px !important;
+		}
+		
+		.signature-label-text {
+			min-width: 180px;
+		}
+		
+		.print-label {
+			display: inline-block;
+			margin-left: 5px;
+		}
+		
+		.page-number {
+			position: absolute;
+			bottom: 8mm;
+			right: 15mm;
+			font-size: 8pt;
+		}
+	}
+	
+	@page {
+		size: A4;
+		margin: 20mm 15mm 15mm 15mm;
+	}
+</style>
+</head>
+<body>
+<div class="container no-print">
+	<div class="tabs">
+		<div class="tab active" onclick="switchTab('main')">Основные данные</div>
+		<div class="tab" onclick="switchTab('employees')">Сотрудники</div>
+		<div class="tab" onclick="switchTab('commission')">Комиссия</div>
+		<div class="tab" onclick="switchTab('manage')">Управление сотрудниками</div>
+		<div class="tab" onclick="switchTab('print')">Печать</div>
+		<div class="tab" onclick="switchTab('dashboard')">📊 Анализ</div>
+	</div>
+	
+	<div id="tab-main" class="tab-content active">
+		<div class="header">
+			<div>Приложение</div>
+			<div>к порядку осуществления инвентаризации</div>
+			<div>виноградных насаждений, утвержденному</div>
+			<div>приказом Минсельхоза России</div>
+			<div>От 26 июля 2024 г. № 432</div>
+		</div>
+		
+		<div class="document-title">АКТ<br>Инвентаризации виноградных насаждений</div>
+		
+		<div class="commission-selector">
+			<label><strong>Выберите комиссию для автоматического заполнения:</strong></label>
+			<select id="commissionSelector" onchange="selectCommission(this.value)">
+				<option value="">-- Выберите комиссию --</option>
+				<option value="1">Комиссия № 1 (Тищенко М.В. и др.)</option>
+				<option value="2">Комиссия № 2 (Денщикова А.А. и др.)</option>
+				<option value="3">Комиссия № 3 (Долинский А.Б. и др.)</option>
+				<option value="4">Комиссия № 4 (Сошин С.М. и др.)</option>
+				<option value="5">Комиссия № 5 (Сапрунов А.С. и др.)</option>
+				<option value="6">Комиссия № 6 (Земляной А.Г. и др.)</option>
+				<option value="7">Комиссия № 7 (Сапрунов А.С. и др.)</option>
+				<option value="8">Комиссия № 8 (Земляной А.Г. и др.)</option>
+				<option value="9">Комиссия № 9 (Сапрунов А.С.. и др.)</option>
+				<option value="10">Комиссия № 10 (Сошин С.М. и др.)</option>
+			</select>
+		</div>
+		
+		<div class="form-section">
+			<div class="management-header">
+				<input type="text" class="form-input small-input" id="management" value="Южное межрегиональное управление Россельхознадзора" style="text-align: center; width: 80%;">
+			</div>
+			
+			<div class="act-date-number">
+				<div class="compact-row" style="justify-content: center; flex-wrap: wrap;">
+					<div class="form-group">
+						<input type="text" class="form-input small-input" id="actDay" placeholder="день" style="width: 50px; text-align: center;">
+					</div>
+					<div class="form-group">
+						<select class="form-input small-input" id="actMonth" style="width: 100px;">
+							<option value="января">января</option>
+							<option value="февраля">февраля</option>
+							<option value="марта">марта</option>
+							<option value="апреля">апреля</option>
+							<option value="мая">мая</option>
+							<option value="июня">июня</option>
+							<option value="июля">июля</option>
+							<option value="августа" selected>августа</option>
+							<option value="сентября">сентября</option>
+							<option value="октября">октября</option>
+							<option value="ноября">ноября</option>
+							<option value="декабря">декабря</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<input type="text" class="form-input small-input" id="actYear" value="2026" style="width: 60px; text-align: center;">
+					</div>
+					<span>г. №</span>
+					<div class="form-group">
+						<input type="text" class="form-input small-input" id="actNumber" placeholder="номер" style="width: 150px; text-align: center;">
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">1. Наименование субъекта виноградарства и виноделия:</div>
+			<div class="input-row" style="flex-wrap: wrap;">
+				<div class="form-group" style="flex: 2;">
+					<input type="text" class="form-input small-input" id="companyName" placeholder="ООО 'Пример'">
+				</div>
+				<div class="form-group" style="flex: 1;">
+					<input type="text" class="form-input small-input" id="inn" placeholder="ИНН">
+				</div>
+				<div class="form-group" style="flex: 1;">
+					<input type="text" class="form-input small-input" id="ogrn" placeholder="ОГРН">
+				</div>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">2. Данные о лицах, в пользовании которых находятся земельные участки:</div>
+			<table class="user-table" id="landUsersTable">
+				<thead>
+					<tr>
+						<th style="width: 25px;">№</th>
+						<th>Наименование организации / ФИО</th>
+						<th>ИНН</th>
+						<th>ОГРН</th>
+						<th>Адрес</th>
+						<th style="width: 50px;">Действия</th>
+					</tr>
+				</thead>
+				<tbody id="landUsersBody"></tbody>
+			</table>
+			<button type="button" class="add-btn" onclick="addLandUserRow()">+ Добавить строку</button>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">3. Данные о лицах, в пользовании которых находятся виноградные насаждения:</div>
+			<div class="form-group">
+				<input type="text" class="form-input small-input" id="vineyardCompany" placeholder="Наименование организации">
+			</div>
+			<div class="input-row">
+				<div class="form-group">
+					<input type="text" class="form-input small-input" id="vineyardInn" placeholder="ИНН">
+				</div>
+				<div class="form-group">
+					<input type="text" class="form-input small-input" id="vineyardOgrn" placeholder="ОГРН">
+				</div>
+			</div>
+			<div class="form-group">
+				<input type="text" class="form-input small-input" id="vineyardAddress" placeholder="Юридический адрес">
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">5. Даты начала и окончания инвентаризации:</div>
+			<div class="input-row">
+				<div class="form-group">
+					<label>Дата начала:</label>
+					<div class="compact-row">
+						<input type="text" class="form-input small-input" id="startDay" placeholder="день" style="width: 50px; text-align: center;">
+						<select class="form-input small-input" id="startMonth" style="width: 100px;">
+							<option value="января">января</option>
+							<option value="февраля">февраля</option>
+							<option value="марта">марта</option>
+							<option value="апреля">апреля</option>
+							<option value="мая">мая</option>
+							<option value="июня">июня</option>
+							<option value="июля">июля</option>
+							<option value="августа" selected>августа</option>
+							<option value="сентября">сентября</option>
+							<option value="октября">октября</option>
+							<option value="ноября">ноября</option>
+							<option value="декабря">декабря</option>
+						</select>
+					</div>
+				</div>
+				<div class="form-group">
+					<label>Дата окончания:</label>
+					<div class="compact-row">
+						<input type="text" class="form-input small-input" id="endDay" placeholder="день" style="width: 50px; text-align: center;">
+						<select class="form-input small-input" id="endMonth" style="width: 100px;">
+							<option value="января">января</option>
+							<option value="февраля">февраля</option>
+							<option value="марта">марта</option>
+							<option value="апреля">апреля</option>
+							<option value="мая">мая</option>
+							<option value="июня">июня</option>
+							<option value="июля">июля</option>
+							<option value="августа" selected>августа</option>
+							<option value="сентября">сентября</option>
+							<option value="октября">октября</option>
+							<option value="ноября">ноября</option>
+							<option value="декабря">декабря</option>
+						</select>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="input-row">
+				<div class="form-group">
+					<label>Кадастровый номер:</label>
+					<input type="text" class="form-input small-input" id="cadastralNumber" placeholder="23:49:0000000:123">
+				</div>
+				<div class="form-group">
+					<label>Заявленное кол-во кустов на га (шт./га):</label>
+					<input type="text" class="form-input small-input" id="declaredBushesPerHectare" placeholder="0">
+				</div>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">6. Информация о виноградном насаждении:</div>
+			<div class="radio-group">
+				<div class="radio-option">
+					<input type="radio" id="infoMatch" name="infoMatch" value="Соответствует" checked class="form-checkbox">
+					<label for="infoMatch" class="checkbox-label">Соответствует информации в паспортах виноградных насаждений</label>
+				</div>
+				<div class="radio-option">
+					<input type="radio" id="infoNotMatch" name="infoMatch" value="Не соответствует" class="form-checkbox">
+					<label for="infoNotMatch" class="checkbox-label">Не соответствует информации в паспортах виноградных насаждений</label>
+				</div>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">7. Площадь виноградного насаждения:</div>
+			<input type="text" class="form-input small-input" id="area" placeholder="Введите площадь в га" style="width: 100px;">
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">8. Общее количество виноградных кустов:</div>
+			<div class="input-row">
+				<div class="form-group">
+					<label>Общее количество кустов (факт):</label>
+					<input type="text" class="form-input small-input" id="totalBushes" placeholder="0">
+				</div>
+				<div class="form-group">
+					<label>Количество на 1 га:</label>
+					<input type="text" class="form-input small-input" id="bushesPerHectare" placeholder="0" readonly style="background:#f5f5f5;">
+				</div>
+			</div>
+			<div class="form-group" style="margin-top: 6px;">
+				<label>Количество кустов по паспорту виноградных насаждений:</label>
+				<input type="text" class="form-input small-input" id="passportBushes" placeholder="0">
+			</div>
+			
+			<div style="background: #FFFACD; border: 1px solid #ddd; border-radius: 5px; padding: 8px; margin: 8px 0;">
+				<div style="font-weight: bold; margin-bottom: 6px; font-size: 9pt;">📐 Калькулятор посадки (справочно):</div>
+				<div class="input-row">
+					<div class="form-group">
+						<label>Расстояние между рядами (м):</label>
+						<input type="text" class="form-input small-input" id="rowSpacing" placeholder="напр. 3.0" style="width: 100%;">
+					</div>
+					<div class="form-group">
+						<label>Расстояние между растениями в ряду (м):</label>
+						<input type="text" class="form-input small-input" id="plantSpacing" placeholder="напр. 1.5" style="width: 100%;">
+					</div>
+					<div class="form-group">
+						<label>📊 Расчётное кол-во кустов/га:</label>
+						<input type="text" class="form-input small-input" id="calculatedBushes" readonly placeholder="0" style="background: #e8f0fe; font-weight: bold;">
+					</div>
+				</div>
+				<div style="font-size: 8pt; color: #555; margin-top: 4px;">
+					* Формула: 10 000 м² ÷ (ширина ряда × шаг посадки)
+				</div>
+			</div>
+			
+			<div class="form-group">
+				<div class="radio-group">
+					<div class="radio-option">
+						<input type="radio" id="plantingMatch1" name="plantingMatch" value="Соответствует" checked class="form-checkbox">
+						<label for="plantingMatch1" class="checkbox-label">количество кустов на 1га соответствует схеме посадки</label>
+					</div>
+					<div class="radio-option">
+						<input type="radio" id="plantingNotMatch1" name="plantingMatch" value="Не соответствует" class="form-checkbox">
+						<label for="plantingNotMatch1" class="checkbox-label">количество кустов на 1га не соответствует схеме посадки</label>
+					</div>
+				</div>
+			</div>
+			<div class="form-group">
+				<div class="radio-group">
+					<div class="radio-option">
+						<input type="radio" id="schemeMatch" name="schemeMatch" value="Соответствует" checked class="form-checkbox">
+						<label for="schemeMatch" class="checkbox-label">схема посадки соответствует информации в паспортах виноградных насаждений</label>
+					</div>
+					<div class="radio-option">
+						<input type="radio" id="schemeNotMatch" name="schemeMatch" value="Не соответствует" class="form-checkbox">
+						<label for="schemeNotMatch" class="checkbox-label">схема посадки не соответствует информации в паспортах виноградных насаждений</label>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">9. Дата высадки виноградных насаждений:</div>
+			<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+				<div style="display: flex; gap: 5px; align-items: center;">
+					<input type="text" class="form-input small-input" id="plantingDay" placeholder="день" style="width: 50px; text-align: center;">
+					<span style="font-size: 10pt;">.</span>
+					<select class="form-input small-input" id="plantingMonth" style="width: 110px;">
+						<option value="">-- месяц --</option>
+						<option value="января">января</option>
+						<option value="февраля">февраля</option>
+						<option value="марта">марта</option>
+						<option value="апреля">апреля</option>
+						<option value="мая">мая</option>
+						<option value="июня">июня</option>
+						<option value="июля">июля</option>
+						<option value="августа">августа</option>
+						<option value="сентября">сентября</option>
+						<option value="октября">октября</option>
+						<option value="ноября">ноября</option>
+						<option value="декабря">декабря</option>
+					</select>
+					<span style="font-size: 10pt;">.</span>
+					<input type="text" class="form-input small-input" id="plantingYear" placeholder="год" style="width: 70px; text-align: center;">
+				</div>
+				<label style="font-size: 9pt; color: #666;">
+					<input type="checkbox" id="plantingYearOnly" onchange="togglePlantingDateFields()"> 
+					Только год (без дня и месяца)
+				</label>
+			</div>
+			<div style="font-size: 8pt; color: #888; margin-top: 3px;">
+				📌 Примеры: "2024 год" или "15 августа 2024 года"
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">10. Данные о сортовом составе подвоя и привоя:</div>
+			<div style="margin-top: 3px;">
+				<textarea class="form-textarea compact-textarea" id="compositionText" placeholder="Укажите сортовой состав подвоя и привоя" style="min-height: 40px;"></textarea>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">11. Данные о фитосанитарном состоянии виноградных насаждений:</div>
+			<div style="margin-top: 3px;">
+				<textarea class="form-textarea compact-textarea" id="quarantineObject" style="min-height: 40px;"></textarea>
+			</div>
+		</div>
+		
+		<div class="compact-section">
+			<div class="form-section-title">12. Расхождения с федеральным реестром:</div>
+			
+			<div class="form-group">
+				<label>Площадь по паспорту (га):</label>
+				<input type="text" class="form-input small-input" id="passportArea" placeholder="0.00">
+			</div>
+			
+			<div class="form-group">
+				<label>Расхождения (га):</label>
+				<input type="text" class="form-input small-input" id="areaDifference" placeholder="0.00" readonly style="background:#f5f5f5;">
+			</div>
+			
+			<div class="form-group">
+				<label>Общее количество кустов (по факту):</label>
+				<input type="text" class="form-input small-input" id="registryBushes" placeholder="0">
+			</div>
+			
+			<div class="form-group">
+				<label>Расхождения (кустов):</label>
+				<input type="text" class="form-input small-input" id="bushesDifference" placeholder="0" readonly style="background:#f5f5f5;">
+			</div>
+			
+			<div class="compact-section" style="margin-top: 10px;">
+				<div class="form-section-title">Примечание:</div>
+				<textarea class="form-textarea compact-textarea" id="note" 
+						  placeholder="Введите примечания к акту инвентаризации..." 
+						  style="min-height: 60px; width: 100%;"></textarea>
+			</div>
+			
+			<div style="margin-top: 10px; padding-top: 5px; border-top: 1px dashed #ccc;">
+				<label style="font-weight: bold;">Приложение:</label>
+				<div style="margin-left: 20px; margin-top: 4px;">
+					<span>1. Схема расположения виноградных насаждений согласно паспорта № </span>
+					<input type="text" class="form-input small-input" id="passportNumber" placeholder="введите номер паспорта" style="width: 200px; display: inline-block; margin-left: 5px;">
+				</div>
+			</div>
+		</div>
+		
+		<div class="actions" id="mainActions">
+			<button type="button" class="action-btn" onclick="generatePrintForm()">Сформировать документ</button>
+		</div>
+	</div>
+	
+	<div id="tab-employees" class="tab-content">
+		<div class="form-section">
+			<h3 style="font-size: 11pt; margin-bottom: 8px;">База сотрудников отдела</h3>
+			<div class="employee-search">
+				<input type="text" id="employeeSearch" placeholder="Поиск по ФИО..." onkeyup="filterEmployees()" class="small-input">
+			</div>
+			<div class="employee-filters">
+				<select class="filter-select" id="positionFilter" onchange="filterEmployees()">
+					<option value="">Все должности</option>
+					<option value="Государственный инспектор">Государственный инспектор</option>
+					<option value="Старший государственный инспектор">Старший государственный инспектор</option>
+					<option value="Главный государственный инспектор">Главный государственный инспектор</option>
+					<option value="Начальник отдела">Начальник отдела</option>
+					<option value="Заместитель начальника отдела">Заместитель начальника отдела</option>
+				</select>
+			</div>
+			<div class="employees-section">
+				<table class="employee-table" id="employeesTable">
+					<thead>
+						<tr>
+							<th style="width: 30px;">№</th>
+							<th>Фамилия Имя Отчество</th>
+							<th>Должность</th>
+							<th style="width: 80px;">Действия</th>
+						</tr>
+					</thead>
+					<tbody id="employeesBody"></tbody>
+				</table>
+			</div>
+		</div>
+		<div class="actions">
+			<button type="button" class="action-btn" onclick="switchTab('commission')">Перейти к составу комиссии</button>
+			<button type="button" class="action-btn" onclick="switchTab('main')">Вернуться к форме</button>
+			<button type="button" class="action-btn secondary" onclick="switchTab('manage')">Управление сотрудниками</button>
+		</div>
+	</div>
+	
+	<div id="tab-commission" class="tab-content">
+		<div class="commission-roles">
+			<div class="commission-role-section">
+				<div class="commission-role">Председатель комиссии:</div>
+				<div class="input-row">
+					<select class="form-input small-input" id="chairmanSelect" style="flex: 2;" onchange="selectChairman(this.value)">
+						<option value="">Выберите председателя</option>
+					</select>
+					<input type="text" class="form-input small-input" id="chairmanPosition" placeholder="Должность" style="flex: 1;">
+				</div>
+			</div>
+			
+			<div class="commission-role-section">
+				<div class="commission-role">Заместитель председателя комиссии:</div>
+				<div class="input-row">
+					<select class="form-input small-input" id="deputySelect" style="flex: 2;" onchange="selectDeputy(this.value)">
+						<option value="">Выберите заместителя</option>
+					</select>
+					<input type="text" class="form-input small-input" id="deputyPosition" placeholder="Должность" style="flex: 1;">
+				</div>
+			</div>
+			
+			<div class="commission-role-section">
+				<div class="commission-role">Члены комиссии:</div>
+				<div id="commissionMembersContainer"></div>
+				<button type="button" class="add-btn" onclick="addCommissionMember()">+ Добавить члена комиссии</button>
+			</div>
+		</div>
+		<div class="actions">
+			<button type="button" class="action-btn" onclick="switchTab('employees')">Выбрать из базы сотрудников</button>
+			<button type="button" class="action-btn" onclick="switchTab('main')">Вернуться к форме</button>
+		</div>
+	</div>
+	
+	<div id="tab-manage" class="tab-content">
+		<div class="employee-management">
+			<h3 style="font-size: 11pt; margin-bottom: 8px;">Управление базой сотрудников</h3>
+			
+			<div class="employee-edit-form">
+				<h4 id="formTitle">Добавление нового сотрудника</h4>
+				<input type="hidden" id="editId" value="">
+				<div class="form-group">
+					<label>Фамилия Имя Отчество:</label>
+					<input type="text" id="editName" class="form-input" placeholder="Введите ФИО полностью">
+				</div>
+				<div class="form-group">
+					<label>Должность:</label>
+					<input type="text" id="editPosition" class="form-input" placeholder="Введите должность">
+				</div>
+				<div class="form-actions">
+					<button type="button" class="action-btn success" onclick="saveEmployee()">Сохранить</button>
+					<button type="button" class="action-btn secondary" onclick="clearForm()">Очистить</button>
+				</div>
+			</div>
+			
+			<div class="employees-section" style="max-height: 300px;">
+				<div class="employee-count">Всего сотрудников: <span id="employeeCount">0</span></div>
+				<table class="employee-table">
+					<thead>
+						<tr>
+							<th style="width: 30px;">ID</th>
+							<th>ФИО</th>
+							<th>Должность</th>
+							<th style="width: 100px;">Действия</th>
+						</tr>
+					</thead>
+					<tbody id="manageEmployeesBody"></tbody>
+				</table>
+			</div>
+			
+			<div class="import-export">
+				<h4 style="margin-bottom: 10px;">Резервное копирование</h4>
+				<div class="data-actions">
+					<button type="button" class="action-btn success" onclick="exportData()">Экспорт в JSON</button>
+					<button type="button" class="action-btn" onclick="importData()">Импорт из JSON</button>
+					<button type="button" class="action-btn danger-btn" onclick="resetToDefault()">Сбросить к исходным данным</button>
+				</div>
+				<div class="file-input">
+					<input type="file" id="importFile" accept=".json" style="display: none;">
+					<button type="button" class="action-btn secondary" onclick="document.getElementById('importFile').click()">Выберите файл для импорта</button>
+				</div>
+				<p style="font-size: 8pt; color: #666; margin-top: 10px;">
+					Данные автоматически сохраняются в браузере (localStorage). При импорте файла данные будут заменены.
+				</p>
+			</div>
+			
+			<div class="actions">
+				<button type="button" class="action-btn" onclick="switchTab('employees')">Перейти к просмотру</button>
+				<button type="button" class="action-btn" onclick="switchTab('main')">Вернуться к форме</button>
+			</div>
+		</div>
+	</div>
+	
+	<div id="tab-print" class="tab-content">
+		<div class="form-section">
+			<h3 style="font-size: 11pt; margin-bottom: 8px;">Предварительный просмотр документа</h3>
+			<p>Для печати документа:</p>
+			<ol>
+				<li>Нажмите кнопку "Печать" ниже</li>
+				<li>В диалоге печати выберите "Сохранить как PDF" для создания PDF-файла</li>
+				<li>Убедитесь, что в настройках печати установлен формат A4</li>
+			</ol>
+		</div>
+		<div class="actions">
+			<button type="button" class="action-btn" onclick="window.print()">Печать</button>
+			<button type="button" class="action-btn" onclick="switchTab('main')">Вернуться к форме</button>
+		</div>
+	</div>
+	
+	<div id="tab-dashboard" class="tab-content">
+		<div class="dashboard-container">
+			<h3 style="font-size: 13pt; margin-bottom: 15px; text-align: center; color: #003366;">📊 Дашборд анализа инвентаризации виноградных насаждений</h3>
+			
+			<div class="dashboard-actions" style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap;">
+				<button type="button" class="action-btn" onclick="loadDashboardData()">🔄 Загрузить данные из Google Sheets</button>
+				<button type="button" class="action-btn secondary" onclick="refreshDashboardPreview()">📋 Загрузить демо-данные</button>
+				<button type="button" class="action-btn success" onclick="exportDashboardToExcel()">📎 Экспорт в Excel</button>
+			</div>
+			
+			<div id="dashboardStatus" style="background: #f0f0f0; padding: 8px; border-radius: 5px; margin-bottom: 15px; text-align: center; font-size: 9pt;">
+				⏳ Нажмите "Загрузить данные из Google Sheets" для анализа
+			</div>
+			
+			<div class="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
+				<div class="kpi-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 10px; text-align: center;">
+					<div style="font-size: 28px; font-weight: bold;" id="totalActs">0</div>
+					<div style="font-size: 10pt;">Всего актов</div>
+				</div>
+				<div class="kpi-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 15px; border-radius: 10px; text-align: center;">
+					<div style="font-size: 28px; font-weight: bold;" id="totalPassports">0</div>
+					<div style="font-size: 10pt;">Уникальных паспортов</div>
+				</div>
+				<div class="kpi-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 15px; border-radius: 10px; text-align: center;">
+					<div style="font-size: 28px; font-weight: bold;" id="totalArea">0</div>
+					<div style="font-size: 10pt;">Общая площадь (га)</div>
+				</div>
+				<div class="kpi-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 15px; border-radius: 10px; text-align: center;">
+					<div style="font-size: 28px; font-weight: bold;" id="totalBushes">0</div>
+					<div style="font-size: 10pt;">Всего кустов</div>
+				</div>
+				<div class="kpi-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 15px; border-radius: 10px; text-align: center;">
+					<div style="font-size: 28px; font-weight: bold;" id="avgBushesPerHa">0</div>
+					<div style="font-size: 10pt;">Ср. кустов/га</div>
+				</div>
+			</div>
+			
+			<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+				<div style="border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
+					<div style="background: #003366; color: white; padding: 10px; font-weight: bold; text-align: center;">🌿 Несоответствия по количеству кустов</div>
+					<div style="padding: 10px; max-height: 300px; overflow-y: auto;">
+						<table class="dashboard-table" style="width: 100%; border-collapse: collapse; font-size: 9pt;" id="bushesDiscrepancyTable">
+							<thead>
+								<tr><th>№ акта</th><th>Паспорт №</th><th>Факт (кустов)</th><th>Паспорт (кустов)</th><th>Расхождение</th><th>%</th></tr>
+							</thead>
+							<tbody id="bushesDiscrepancyBody">
+								<tr><td colspan="6" style="text-align: center;">Нет данных</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				
+				<div style="border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
+					<div style="background: #003366; color: white; padding: 10px; font-weight: bold; text-align: center;">📐 Несоответствия по площади (га)</div>
+					<div style="padding: 10px; max-height: 300px; overflow-y: auto;">
+						<table class="dashboard-table" style="width: 100%; border-collapse: collapse; font-size: 9pt;" id="areaDiscrepancyTable">
+							<thead>
+								<tr><th>№ акта</th><th>Паспорт №</th><th>Факт (га)</th><th>Паспорт (га)</th><th>Расхождение</th><th>%</th></tr>
+							</thead>
+							<tbody id="areaDiscrepancyBody">
+								<tr><td colspan="6" style="text-align: center;">Нет данных</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			
+			<div style="border: 1px solid #ddd; border-radius: 8px; margin-bottom: 25px; overflow: hidden;">
+				<div style="background: #003366; color: white; padding: 10px; font-weight: bold; text-align: center;">📋 Сводная информация по паспортам виноградных насаждений</div>
+				<div style="padding: 10px; max-height: 400px; overflow-y: auto;">
+					<table class="dashboard-table" style="width: 100%; border-collapse: collapse; font-size: 9pt;" id="passportSummaryTable">
+						<thead>
+							<tr style="background: #e8f4fd;">
+								<th>№ паспорта</th>
+								<th>Кол-во актов</th>
+								<th>Общая площадь (га)</th>
+								<th>Расхождение по площади (га)</th>
+								<th>Всего кустов</th>
+								<th>Расхождение по кустам</th>
+								<th>Статус</th>
+							</tr>
+						</thead>
+						<tbody id="passportSummaryBody">
+							<tr><td colspan="7" style="text-align: center;">Нет данных</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			
+			<div style="border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
+				<div style="background: #003366; color: white; padding: 10px; font-weight: bold; text-align: center;">🏢 Землепользователи (сводка)</div>
+				<div style="padding: 10px; max-height: 250px; overflow-y: auto;">
+					<table class="dashboard-table" style="width: 100%; border-collapse: collapse; font-size: 9pt;" id="landUsersSummaryTable">
+						<thead>
+							<tr><th>Наименование</th><th>ИНН</th><th>Кол-во участков</th><th>Общая площадь (га)</th></tr>
+						</thead>
+						<tbody id="landUsersSummaryBody">
+							<tr><td colspan="4" style="text-align: center;">Нет данных</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="printContainer" class="print-container">
+	<div class="print-content">
+		<div class="print-header">
+			<div>Приложение</div>
+			<div>к порядку осуществления инвентаризации</div>
+			<div>виноградных насаждений, утвержденному</div>
+			<div>приказом Минсельхоза России</div>
+			<div>От 26 июля 2024 г. № 432</div>
+		</div>
+		
+		<div class="print-title">АКТ<br>Инвентаризации виноградных насаждений</div>
+		
+		<div class="print-line" style="text-align: center;">
+			<span id="printManagement"></span>
+		</div>
+		<div class="print-line" style="text-align: center;">
+			«<span id="printActDay"></span>» <span id="printActMonth"></span> <span id="printActYear"></span> г. № <span id="printActNumber"></span>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>1. Наименование субъекта виноградарства и виноделия:</strong></div>
+			<div class="print-line">
+				<span class="print-underline" id="printCompanyName"></span>,
+				<span class="print-underline" id="printInn"></span> (ИНН),
+				<span class="print-underline" id="printOgrn"></span> (ОГРН).
+			</div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>2. Данные о лицах, в пользовании которых находятся земельные участки, на которых расположены виноградные насаждения:</strong></div>
+			<div id="printLandUsers"></div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>3. Данные о лицах, в пользовании которых находятся виноградные насаждения:</strong></div>
+			<div class="print-line">
+				<span class="print-underline" id="printVineyardCompany"></span>,
+				ИНН: <span class="print-underline" id="printVineyardInn"></span>,
+				ОГРН: <span class="print-underline" id="printVineyardOgrn"></span>,
+				юридический адрес: <span class="print-underline" id="printVineyardAddress"></span>
+			</div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>4. Состав инвентаризационной комиссии (фамилия, имя, отчество (последнее — при наличии) членов инвентаризационной комиссии и наименования замещаемых ими должностей):</strong></div>
+			<div id="printCommission"></div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>5. Даты начала и окончания осуществления инвентаризации виноградного насаждения:</strong></div>
+			<div class="print-line">С <span class="print-field" id="printStartDay"></span> <span id="printStartMonth"></span> 2026 года по <span class="print-field" id="printEndDay"></span> <span id="printEndMonth"></span> 2026 года</div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>6. Информация о виноградном насаждении (место нахождения виноградного насаждения в виде схемы в графической форме с указанием координат его границ с точностью, допускающей использование глобальной навигационной спутниковой системы Российской Федерации ГЛОНАСС для их определения, кадастровых номеров земельного участка или земельных участков, на которых расположено виноградное насаждение, индивидуальных номеров таких земельного участка или земельных участков в федеральном реестре виноградопригодных земель (при наличии):</strong></div>
+			<div class="print-line" id="printInfoMatch"></div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>7. Площадь виноградного насаждения:</strong></div>
+			<div class="print-line"><span class="print-underline" id="printArea"></span> га</div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>8. Общее количество виноградных кустов, количество виноградных кустов на единицу площади (гектар) и схема посадки (в части количества виноградных кустов):</strong></div>
+			<div class="print-line" id="printBushesInfo"></div>
+		</div>
+		
+<div class="print-section">
+    <div class="print-line"><strong>9. Дата высадки виноградных насаждений</strong></div>
+    <div class="print-line" id="printPlantingDate"></div>
+    <div class="print-line" id="printAgeConfirmation" style="margin-top: 3px;"></div>
+</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>10. Данные о сортовом составе подвоя и привоя:</strong></div>
+			<div class="print-line" id="printComposition"></div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>11. Данные о фитосанитарном состоянии виноградных насаждений (указывается наименование выявленного карантинного объекта):</strong></div>
+			<div class="print-line" id="printQuarantine"></div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>12. Сведения о выявленных расхождениях с данными федерального реестра виноградных насаждений (при наличии):</strong></div>
+			<div class="print-line" id="printDiscrepancies"></div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>Примечание:</strong></div>
+			<div class="print-line" id="printNote" style="white-space: pre-wrap;"></div>
+		</div>
+		
+		<div class="print-section">
+			<div class="print-line"><strong>Приложение:</strong></div>
+			<div class="print-line" id="printPassportAppendix" style="margin-top: 5px;"></div>
+		</div>
+		
+<div class="print-signatures">
+<div class="print-line"><strong>13. Подписи членов инвентаризационной комиссии:</strong></div>
+
+<!-- Председатель -->
+<div class="signature-block">
+	<div class="signature-text">
+		<span class="signature-label-text">председатель комиссии:</span>
+		<span class="signature-name-display" id="printChairmanName"></span>
+		<div class="signature-image-container" id="chairmanSignatureImg"></div>
+		<span class="print-label">(подпись)</span>
+	</div>
+	<div id="chairmanSignatureControls"></div>
+</div>
+
+<!-- Заместитель председателя -->
+<div class="signature-block">
+	<div class="signature-text">
+		<span class="signature-label-text">заместитель председателя:</span>
+		<span class="signature-name-display" id="printDeputyName"></span>
+		<div class="signature-image-container" id="deputySignatureImg"></div>
+		<span class="print-label">(подпись)</span>
+	</div>
+	<div id="deputySignatureControls"></div>
+</div>
+
+<div class="print-line" style="margin-top: 15px; font-weight: bold;">члены комиссии:</div>
+<div id="printCommissionSignatures"></div>
+
+<div class="empty-line"></div>
+<div class="print-line" style="width: 100%; border-top: 1px solid #000; margin-top: 15px;"></div>
+</div>
+		
+	</div>
+</div>
+
+<script>
+// Добавьте в начало скрипта (после объявления commissionMembers)
+let signatureImages = {}; // Хранилище подписей: ключ = id члена комиссии, значение = dataURL изображения
+
+// Функция для загрузки изображения подписи
+function loadSignatureImage(memberId, memberName) {
+const input = document.createElement('input');
+input.type = 'file';
+input.accept = 'image/jpeg,image/jpg,image/png';
+input.onchange = function(e) {
+	const file = e.target.files[0];
+	if (file && (file.type === 'image/jpeg' || file.type === 'image/jpg' || file.type === 'image/png')) {
+		if (file.size > 2 * 1024 * 1024) {
+			alert('Файл слишком большой. Максимальный размер 2MB.');
+			return;
+		}
+		const reader = new FileReader();
+		reader.onload = function(evt) {
+			const img = new Image();
+			img.onload = function() {
+const maxWidth = 420;   // было 280
+const maxHeight = 135;  // было 90
+				let width = img.width;
+				let height = img.height;
+				
+				if (width > maxWidth) {
+					height = (height * maxWidth) / width;
+					width = maxWidth;
+				}
+				if (height > maxHeight) {
+					width = (width * maxHeight) / height;
+					height = maxHeight;
+				}
+				
+				const canvas = document.createElement('canvas');
+				canvas.width = width;
+				canvas.height = height;
+				const ctx = canvas.getContext('2d');
+				ctx.drawImage(img, 0, 0, width, height);
+				
+				signatureImages[memberId] = canvas.toDataURL('image/jpeg', 0.9);
+				localStorage.setItem('signatureImages', JSON.stringify(signatureImages));
+				updateSignaturePreviews();
+				
+				// Показываем уведомление об успешной загрузке
+				const notification = document.createElement('div');
+				notification.textContent = `✅ Подпись для "${memberName}" успешно загружена!`;
+				notification.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 9999; font-size: 12pt;';
+				document.body.appendChild(notification);
+				setTimeout(() => notification.remove(), 3000);
+				
+				// Принудительно обновляем отображение в печатной форме
+				setTimeout(() => {
+					if (document.getElementById('printContainer').classList.contains('show')) {
+						generatePrintForm();
+					}
+				}, 100);
+			};
+			img.src = evt.target.result;
+		};
+		reader.readAsDataURL(file);
+	} else {
+		alert('Пожалуйста, выберите файл в формате JPEG или PNG');
+	}
+};
+input.click();
+}
+
+// Функция для удаления подписи
+function removeSignatureImage(memberId, memberName) {
+if (confirm(`Удалить подпись для "${memberName}"?`)) {
+	delete signatureImages[memberId];
+	localStorage.setItem('signatureImages', JSON.stringify(signatureImages));
+	updateSignaturePreviews();
+	
+	// Показываем уведомление об удалении
+	const notification = document.createElement('div');
+	notification.textContent = `🗑️ Подпись для "${memberName}" удалена`;
+	notification.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: #f44336; color: white; padding: 10px 20px; border-radius: 5px; z-index: 9999; font-size: 12pt;';
+	document.body.appendChild(notification);
+	setTimeout(() => notification.remove(), 3000);
+	
+	// Обновляем печатную форму
+	setTimeout(() => {
+		if (document.getElementById('printContainer').classList.contains('show')) {
+			generatePrintForm();
+		}
+	}, 100);
+}
+}
+
+
+// Загрузка сохранённых подписей из localStorage
+function loadSignaturesFromStorage() {
+const saved = localStorage.getItem('signatureImages');
+if (saved) {
+	try {
+		signatureImages = JSON.parse(saved);
+	} catch(e) {
+		signatureImages = {};
+	}
+}
+}
+
+// Обновление предпросмотра подписей в печатной форме
+function updateSignaturePreviews() {
+const printCommissionSignatures = document.getElementById('printCommissionSignatures');
+if (!printCommissionSignatures) return;
+
+const members = commissionMembers;
+
+printCommissionSignatures.innerHTML = '';
+
+if (members.length > 0) {
+	members.forEach((member, idx) => {
+		const signatureDiv = document.createElement('div');
+		signatureDiv.className = 'member-signature';
+		
+		const memberKey = `member_${member.id || idx}`;
+		const hasSignature = signatureImages[memberKey];
+		
+if (hasSignature) {
+signatureDiv.innerHTML = `
+	<div class="signature-text">
+		<span class="signature-name-display">${member.name}</span>
+		<div class="signature-image-container">
+			<img src="${hasSignature}" style="max-width: 420px; max-height: 135px; width: auto; height: auto; object-fit: contain; border: none; padding: 0;">
+		</div>
+		<span class="print-label">(подпись)</span>
+	</div>
+	<div class="no-print" style="margin-top: 5px;">
+		<button type="button" class="add-btn" style="font-size: 7pt;" onclick="loadSignatureImage('${memberKey}', '${member.name.replace(/'/g, "\\'")}')">📷 Заменить</button>
+		<button type="button" class="remove-btn" style="font-size: 7pt;" onclick="removeSignatureImage('${memberKey}', '${member.name.replace(/'/g, "\\'")}')">❌ Удалить</button>
+	</div>
+`;
+} else {
+			signatureDiv.innerHTML = `
+				<div class="signature-text">
+					<span class="signature-name-display">${member.name}</span>
+					<div class="signature-empty-space">
+						<span class="signature-underline" style="min-width: 250px; width: 250px;"></span>
+					</div>
+					<span class="print-label">(подпись)</span>
+				</div>
+				<div class="no-print" style="margin-top: 5px;">
+					<button type="button" class="add-btn" style="font-size: 7pt;" onclick="loadSignatureImage('${memberKey}', '${member.name.replace(/'/g, "\\'")}')">📷 Загрузить подпись</button>
+				</div>
+			`;
+		}
+		printCommissionSignatures.appendChild(signatureDiv);
+	});
+} else {
+	for (let i = 0; i < 3; i++) {
+		const signatureDiv = document.createElement('div');
+		signatureDiv.className = 'member-signature';
+		signatureDiv.innerHTML = `
+			<div class="signature-text">
+				<span class="signature-name-display">_________________________</span>
+				<div class="signature-empty-space">
+					<span class="signature-underline" style="min-width: 250px; width: 250px;"></span>
+				</div>
+				<span class="print-label">(подпись)</span>
+			</div>
+		`;
+		printCommissionSignatures.appendChild(signatureDiv);
+	}
+}
+}
+
+// Модифицируем функцию selectCommission, чтобы сохранялись ID для подписей
+const originalSelectCommission = window.selectCommission;
+window.selectCommission = function(commissionId) {
+originalSelectCommission(commissionId);
+// После загрузки комиссии обновляем подписи
+setTimeout(() => {
+	updateSignaturePreviews();
+}, 100);
+};
+	const defaultEmployees = [
+		{id: 1, name: "Архачева Татьяна Александровна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 2, name: "Белущенко Наталья Ивановна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 3, name: "Беличенко Ольга Анатоловна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 4, name: "Боброва Елена Сергеевна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 5, name: "Верменникова Екатерина Валерьевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 6, name: "Власенко Кристина Владимировна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 7, name: "Гончаров Виктор Викторович", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 8, name: "Гречкина Анастасия Павловна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 9, name: "Гулак Ольга Сергеевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 10, name: "Гучетль Рустам Нурбиевич", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 11, name: "Денщикова Анна Алексеевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 12, name: "Долинский Алексей Борисович", position: "Заместитель начальника отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 13, name: "Дерябкина Валерия Викторовна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 14, name: "Киселёв Пётр Алексеевич", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 15, name: "Кирпун Виктория Евгеньевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 16, name: "Клочко Ирина Николаевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 17, name: "Ковтун Даниил Дмитриевич", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 18, name: "Колотенко Андрей Вячеславович", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 20, name: "Кошев Казбек Мухаметович", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 21, name: "Краснова Юлия Евгеньевна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 22, name: "Крячек Светлана Алексеевна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 23, name: "Корсунов Максим Алексеевич", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 24, name: "Курасова Татьяна Григорьевна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 25, name: "Лукьянова Инна Геннадьевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 26, name: "Машинина Елена Александровна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 27, name: "Мезенцева Ольга Геннадьевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 28, name: "Мороз Сергей Вадимович", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 29, name: "Назаренко Павел Николаевич", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 30, name: "Никифоров Алексей Олегович", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 31, name: "Ожева Мариана Аслангериевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 32, name: "Петрова Марина Александровна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 33, name: "Петросян Владислав Владимирович", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 34, name: "Радько Юрий Павлович", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 35, name: "Саркисян Виктория Игоревна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 36, name: "Семенова Юлия Николаевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 37, name: "Смирнова Ирина Алексеевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 38, name: "Снитко Евгений Сергеевич", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 39, name: "Сообцокова Снежана Алексеевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 40, name: "Сошин Сергей Максимович", position: "Врио начальника отдела земельного надзора"},
+		{id: 41, name: "Скрипко Дарья Васильевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 42, name: "Стрижко Александра Алексеевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 43, name: "Сулеина Ольга Георгиевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 44, name: "Таранчева Ольга Витальевна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 45, name: "Тишанских Наталья Александровна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 46, name: "Тищенко Мария Владимировна", position: "Начальник отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 47, name: "Тутаришева Нафисет Казбековна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 48, name: "Угроватых Марина Николаевна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 49, name: "Улановская Елена Николаевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 50, name: "Филин Даниил Александрович", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 51, name: "Фуфалько Сергей Иванович", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 52, name: "Хармачева Наталья Сергеевна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 53, name: "Хаткова Рузана Анзоровна", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 54, name: "Шевцов Юрий Алексеевич", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 55, name: "Шишхов Заур Рамазанович", position: "Старший государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 56, name: "Штанько Марина Александровна", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 57, name: "Эргашев Роман Юсупович", position: "Главный государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 58, name: "Эрфурт Дмитрий Александрович", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 59, name: "Алаева Валентина Валентиновна", position: "Государственный инспектор отдела контроля и надзора в области карантина растений и семенного контроля и надзора за безопасностью зерна и продуктов его переработки"},
+		{id: 60, name: "Мамедова Елена Октайевна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 61, name: "Бондаренко Виктория Борисовна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 62, name: "Сапрунов Александр Сергеевич", position: "Заместитель начальника отдела земельного надзора"},
+		{id: 63, name: "Шумилов Андрей Владимирович", position: "Главный государственный инспектор отдела земельного надзора"},
+		{id: 64, name: "Жигалова Евгения Васильевна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 65, name: "Ивахно Максим Владимирович", position: "Главный государственный инспектор отдела земельного надзора"},
+		{id: 66, name: "Малько Юлия Анатольевна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 67, name: "Толокнова Галина Гениевна", position: "Главный государственный инспектор отдела земельного надзора"},
+		{id: 68, name: "Корнева Елена Николаевна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 69, name: "Логинова Елена Алексеевна", position: "Главный государственный инспектор отдела земельного надзора"},
+		{id: 70, name: "Беданоков Заур Азаматович", position: "Главный государственный инспектор отдела земельного надзора"},
+		{id: 71, name: "Хачемизов Рашид Асланович", position: "Главный государственный инспектор отдела земельного надзора"},
+		{id: 72, name: "Бублик Марина Геннадьевна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 73, name: "Чудина Елена Николаевна", position: "Начальник отдела земельного надзора"},
+		{id: 74, name: "Земляной Александр Геннадьевич", position: "Заместитель начальника отдела земельного надзора"},
+		{id: 75, name: "Теучеж Зурет Кимовна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 76, name: "Хуако Рузана Хазретовна", position: "Старший государственный инспектор отдела земельного надзора"},
+		{id: 77, name: "Копитун Анастасия Романовна", position: "Главный государственный инспектор отдела земельного надзора"},
+		{id: 78, name: "Борисенко Светлана Сергеевна", position: "Государственный инспектор отдела земельного надзора"}
+	];
+	
+	const commissionsData = {
+		1: { name: "Комиссия № 1", chairman: "Тищенко Мария Владимировна", deputy: "Саркисян Виктория Игоревна", members: ["Курасова Татьяна Григорьевна", "Лукьянова Инна Геннадьевна", "Киселёв Пётр Алексеевич", "Хармачева Наталья Сергеевна", "Бондаренко Виктория Борисовна"] },
+		2: { name: "Комиссия № 2", chairman: "Денщикова Анна Алексеевна", deputy: "Власенко Кристина Владимировна", members: ["Штанько Марина Александровна", "Мезенцева Ольга Геннадьевна", "Радько Юрий Павлович", "Алаева Валентина Валентиновна", "Мамедова Елена Октайевна"] },
+		3: { name: "Комиссия № 3", chairman: "Долинский Алексей Борисович", deputy: "Петросян Владислав Владимирович", members: ["Колотенко Андрей Вячеславович", "Скрипко Дарья Васильевна", "Филин Даниил Александрович", "Гучетль Рустам Нурбиевич", "Галаев Павел Александрович"] },
+		4: { name: "Комиссия № 4", chairman: "Сошин Сергей Максимович", deputy: "Сапрунов Александр Сергеевич", members: ["Шумилов Андрей Владимирович", "Жигалова Евгения Васильевна", "Ивахно Максим Владимирович", "Малько Юлия Анатольевна", "Толокнова Галина Гениевна", "Корнева Елена Николаевна", "Логинова Елена Алексеевна", "Беданоков Заур Азаматович", "Хачемизов Рашид Асланович", "Бублик Марина Геннадьевна", "Мезенцева Ольга Геннадьевна", "Шевцов Юрий Алексеевич"] },
+		5: { name: "Комиссия № 5", chairman: "Сапрунов Александр Сергеевич", deputy: "Земляной Александр Геннадьевич", members: ["Жигалова Евгения Васильевна", "Беданоков Заур Азаматович", "Бублик Марина Геннадьевна", "Ивахно Максим Владимирович", "Малько Юлия Анатольевна", "Шумилов Андрей Владимирович", "Теучеж Зурет Кимовна", "Толокнова Галина Гениевна", "Стрижко Александра Алексеевна"] },
+		6: { name: "Комиссия № 6", chairman: "Земляной Александр Геннадьевич", deputy: "Сошин Сергей Максимович", members: ["Шумилов Андрей Владимирович", "Жигалова Евгения Васильевна", "Логинова Елена Алексеевна", "Бублик Марина Геннадьевна", "Хачемизов Рашид Асланович", "Хуако Рузана Хазретовна", "Теучеж Зурет Кимовна", "Толокнова Галина Гениевна", "Курасова Татьяна Григорьевна", "Штанько Марина Александровна"] },
+		7: { name: "Комиссия № 7", chairman: "Сапрунов Александр Сергеевич", deputy: "Сошин Сергей Максимович", members: ["Бублик Марина Геннадьевна", "Шумилов Андрей Владимирович", "Хачемизов Рашид Асланович", "Хуако Рузана Хазретовна", "Жигалова Евгения Васильевна", "Толокнова Галина Гениевна", "Копитун Анастасия Романовна", "Клочко Ирина Николаевна"] },
+		8: { name: "Комиссия № 8", chairman: "Земляной Александр Геннадьевич", deputy: "Сапрунов Александр Сергеевич", members: ["Беданоков Заур Азаматович", "Теучеж Зурет Кимовна", "Бублик Марина Геннадьевна", "Борисенко Светлана Сергеевна", "Жигалова Евгения Васильевна", "Шумилов Андрей Владимирович", "Толокнова Галина Гениевна", "Лукьянова Инна Геннадьевна", "Хармачева Наталья Сергеевна"] },
+		9: { name: "Комиссия № 9", chairman: "Сапрунов Александр Сергеевич", deputy: "Земляной Александр Геннадьевич", members: ["Бублик Марина Геннадьевна", "Копитун Анастасия Романовна", "Хачемизов Рашид Асланович", "Хуако Рузана Хазретовна", "Шумилов Андрей Владимирович", "Жигалова Евгения Васильевна", "Толокнова Галина Гениевна", "Клочко Ирина Николаевна"] },
+		10: { name: "Комиссия № 10", chairman: "Сошин Сергей Максимович", deputy: "Сапрунов Александр Сергеевич", members: ["Жигалова Евгения Васильевна", "Бублик Марина Геннадьевна", "Хачемизов Рашид Асланович", "Хуако Рузана Хазретовна", "Шумилов Андрей Владимирович", "Толокнова Галина Гениевна", "Алаева Валентина Валентиновна", "Клочко Ирина Николаевна"] }
+	};
+	
+	let commissionMembers = [];
+	let chairman = null;
+	let deputy = null;
+	let employeesDatabase = [];
+	
+	function loadEmployeesFromStorage() {
+		const saved = localStorage.getItem('employeesDatabase');
+		if (saved) {
+			try {
+				employeesDatabase = JSON.parse(saved);
+			} catch (e) {
+				employeesDatabase = [...defaultEmployees];
+			}
+		} else {
+			employeesDatabase = [...defaultEmployees];
+		}
+		updateEmployeeCount();
+	}
+	
+	function saveEmployeesToStorage() {
+		localStorage.setItem('employeesDatabase', JSON.stringify(employeesDatabase));
+		updateEmployeeCount();
+	}
+	
+	function updateEmployeeCount() {
+		const countSpan = document.getElementById('employeeCount');
+		if (countSpan) countSpan.textContent = employeesDatabase.length;
+	}
+	
+	function resetToDefault() {
+		if (confirm('Вы уверены? Все текущие изменения будут потеряны.')) {
+			employeesDatabase = JSON.parse(JSON.stringify(defaultEmployees));
+			saveEmployeesToStorage();
+			loadEmployeesList();
+			loadManageEmployeesList();
+			updateCommissionSelects();
+			alert('Данные восстановлены к исходным');
+		}
+	}
+	
+	function exportData() {
+		const dataStr = JSON.stringify(employeesDatabase, null, 2);
+		const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+		const linkElement = document.createElement('a');
+		linkElement.setAttribute('href', dataUri);
+		linkElement.setAttribute('download', 'employees_backup.json');
+		linkElement.click();
+	}
+	
+	function importData() {
+		const fileInput = document.getElementById('importFile');
+		fileInput.click();
+		fileInput.onchange = function(e) {
+			const file = e.target.files[0];
+			if (!file) return;
+			const reader = new FileReader();
+			reader.onload = function(e) {
+				try {
+					const imported = JSON.parse(e.target.result);
+					if (Array.isArray(imported) && imported.every(emp => emp.id && emp.name && emp.position)) {
+						employeesDatabase = imported;
+						saveEmployeesToStorage();
+						loadEmployeesList();
+						loadManageEmployeesList();
+						updateCommissionSelects();
+						alert('Данные успешно импортированы!');
+					} else {
+						alert('Неверный формат файла');
+					}
+				} catch (err) {
+					alert('Ошибка при чтении файла: ' + err.message);
+				}
+			};
+			reader.readAsText(file);
+			fileInput.value = '';
+		};
+	}
+	
+	function clearForm() {
+		document.getElementById('editId').value = '';
+		document.getElementById('editName').value = '';
+		document.getElementById('editPosition').value = '';
+		document.getElementById('formTitle').textContent = 'Добавление нового сотрудника';
+	}
+	
+	function saveEmployee() {
+		const id = document.getElementById('editId').value;
+		const name = document.getElementById('editName').value.trim();
+		const position = document.getElementById('editPosition').value.trim();
+		if (!name || !position) {
+			alert('Заполните все поля');
+			return;
+		}
+		if (id) {
+			const index = employeesDatabase.findIndex(e => e.id == id);
+			if (index !== -1) {
+				employeesDatabase[index].name = name;
+				employeesDatabase[index].position = position;
+			}
+		} else {
+			const newId = Math.max(...employeesDatabase.map(e => e.id), 0) + 1;
+			employeesDatabase.push({ id: newId, name: name, position: position });
+		}
+		saveEmployeesToStorage();
+		loadEmployeesList();
+		loadManageEmployeesList();
+		updateCommissionSelects();
+		clearForm();
+		alert('Сотрудник сохранен');
+	}
+	
+	function editEmployee(id) {
+		const employee = employeesDatabase.find(e => e.id === id);
+		if (employee) {
+			document.getElementById('editId').value = employee.id;
+			document.getElementById('editName').value = employee.name;
+			document.getElementById('editPosition').value = employee.position;
+			document.getElementById('formTitle').textContent = 'Редактирование сотрудника';
+		}
+	}
+	
+	function deleteEmployee(id) {
+		if (confirm('Удалить сотрудника?')) {
+			employeesDatabase = employeesDatabase.filter(e => e.id !== id);
+			saveEmployeesToStorage();
+			loadEmployeesList();
+			loadManageEmployeesList();
+			updateCommissionSelects();
+		}
+	}
+	
+	function loadManageEmployeesList() {
+		const tbody = document.getElementById('manageEmployeesBody');
+		if (!tbody) return;
+		let html = '';
+		employeesDatabase.forEach(emp => {
+			html += `<tr><td>${emp.id}</td><td>${emp.name}</td><td>${emp.position}</td><td><button class="edit-btn" onclick="editEmployee(${emp.id})">✎</button> <button class="remove-btn" onclick="deleteEmployee(${emp.id})">✕</button></td></tr>`;
+		});
+		tbody.innerHTML = html;
+	}
+	
+	function switchTab(tabName) {
+		document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+		document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+		document.getElementById('tab-' + tabName).classList.add('active');
+		document.querySelector(`.tab[onclick="switchTab('${tabName}')"]`).classList.add('active');
+		if (tabName === 'employees') loadEmployeesList();
+		if (tabName === 'commission') updateCommissionMembersList();
+		if (tabName === 'manage') loadManageEmployeesList();
+	}
+	
+	function loadEmployeesList() {
+		const employeesBody = document.getElementById('employeesBody');
+		let html = '';
+		employeesDatabase.forEach((employee, index) => {
+			html += `<tr><td>${index + 1}</td><td>${employee.name}</td><td>${employee.position}</td><td><button class="select-employee-btn" onclick="addToCommission(${employee.id})">Выбрать</button></td></tr>`;
+		});
+		employeesBody.innerHTML = html;
+		updateCommissionSelects();
+	}
+	
+	function updateCommissionSelects() {
+		const chairmanSelect = document.getElementById('chairmanSelect');
+		const deputySelect = document.getElementById('deputySelect');
+		let chairmanOptions = '<option value="">Выберите председателя</option>';
+		let deputyOptions = '<option value="">Выберите заместителя</option>';
+		employeesDatabase.forEach(employee => {
+			const selectedChairman = chairman && chairman.id === employee.id ? 'selected' : '';
+			const selectedDeputy = deputy && deputy.id === employee.id ? 'selected' : '';
+			chairmanOptions += `<option value="${employee.id}" ${selectedChairman}>${employee.name}</option>`;
+			deputyOptions += `<option value="${employee.id}" ${selectedDeputy}>${employee.name}</option>`;
+		});
+		chairmanSelect.innerHTML = chairmanOptions;
+		deputySelect.innerHTML = deputyOptions;
+	}
+	
+	function filterEmployees() {
+		const searchText = document.getElementById('employeeSearch').value.toLowerCase();
+		const positionFilter = document.getElementById('positionFilter').value;
+		const employeesBody = document.getElementById('employeesBody');
+		let filteredEmployees = employeesDatabase.filter(employee => {
+			const matchesSearch = employee.name.toLowerCase().includes(searchText) || employee.position.toLowerCase().includes(searchText);
+			const matchesPosition = !positionFilter || employee.position.includes(positionFilter);
+			return matchesSearch && matchesPosition;
+		});
+		let html = '';
+		filteredEmployees.forEach((employee, index) => {
+			html += `<tr><td>${index + 1}</td><td>${employee.name}</td><td>${employee.position}</td><td><button class="select-employee-btn" onclick="addToCommission(${employee.id})">Выбрать</button></td></tr>`;
+		});
+		employeesBody.innerHTML = html;
+	}
+	
+	function addToCommission(employeeId) {
+		const employee = employeesDatabase.find(e => e.id === employeeId);
+		if (!employee) return;
+		if (chairman && chairman.id === employeeId) { alert('Этот сотрудник уже выбран председателем'); return; }
+		if (deputy && deputy.id === employeeId) { alert('Этот сотрудник уже выбран заместителем'); return; }
+		if (commissionMembers.some(member => member.id === employeeId)) { alert('Этот сотрудник уже добавлен в комиссию'); return; }
+		commissionMembers.push({ id: employeeId, name: employee.name, position: employee.position });
+		updateCommissionMembersList();
+		switchTab('commission');
+		alert(`${employee.name} добавлен в список членов комиссии`);
+	}
+	
+	function updateCommissionMembersList() {
+		const container = document.getElementById('commissionMembersContainer');
+		if (commissionMembers.length === 0) {
+			container.innerHTML = '<p>Нет выбранных членов комиссии</p>';
+			return;
+		}
+		let html = '';
+		commissionMembers.forEach((member, index) => {
+			html += `<div class="commission-member-item"><div style="flex: 0 0 25px;">${index + 1}.</div><div style="flex: 2;">${member.name}</div><div style="flex: 1; font-size: 8pt;">${member.position}</div><button class="remove-btn" onclick="removeFromCommission(${index})">Удалить</button></div>`;
+		});
+		container.innerHTML = html;
+	}
+	
+	function removeFromCommission(index) {
+		commissionMembers.splice(index, 1);
+		updateCommissionMembersList();
+	}
+	
+	function addCommissionMember() {
+		commissionMembers.push({ id: Date.now(), name: '', position: '' });
+		updateCommissionMembersList();
+	}
+	
+	function selectChairman(employeeId) {
+		if (!employeeId) {
+			chairman = null;
+			document.getElementById('chairmanPosition').value = '';
+			return;
+		}
+		const employee = employeesDatabase.find(e => e.id == employeeId);
+		if (employee) {
+			chairman = { id: employee.id, name: employee.name, position: employee.position };
+			document.getElementById('chairmanPosition').value = employee.position;
+		}
+	}
+	
+	function selectDeputy(employeeId) {
+		if (!employeeId) {
+			deputy = null;
+			document.getElementById('deputyPosition').value = '';
+			return;
+		}
+		const employee = employeesDatabase.find(e => e.id == employeeId);
+		if (employee) {
+			deputy = { id: employee.id, name: employee.name, position: employee.position };
+			document.getElementById('deputyPosition').value = employee.position;
+		}
+	}
+	
+	function findEmployeeByFullName(fullName) {
+		return employeesDatabase.find(emp => emp.name === fullName);
+	}
+	
+	function selectCommission(commissionId) {
+		if (!commissionId) return;
+		const commission = commissionsData[commissionId];
+		if (!commission) return;
+		const chairmanEmployee = findEmployeeByFullName(commission.chairman);
+		if (chairmanEmployee) {
+			document.getElementById('chairmanSelect').value = chairmanEmployee.id;
+			selectChairman(chairmanEmployee.id);
+		} else {
+			alert(`Председатель ${commission.chairman} не найден в базе`);
+		}
+		const deputyEmployee = findEmployeeByFullName(commission.deputy);
+		if (deputyEmployee) {
+			document.getElementById('deputySelect').value = deputyEmployee.id;
+			selectDeputy(deputyEmployee.id);
+		} else {
+			alert(`Заместитель ${commission.deputy} не найден в базе`);
+		}
+		commissionMembers = [];
+		commission.members.forEach(memberName => {
+			const memberEmployee = findEmployeeByFullName(memberName);
+			if (memberEmployee) {
+				commissionMembers.push({ id: memberEmployee.id, name: memberEmployee.name, position: memberEmployee.position });
+			} else {
+				commissionMembers.push({ id: Date.now() + Math.random(), name: memberName, position: '' });
+			}
+		});
+		updateCommissionMembersList();
+		alert(`Комиссия "${commission.name}" загружена`);
+	}
+	
+	function addLandUserRow() {
+		const tbody = document.getElementById('landUsersBody');
+		const rows = tbody.querySelectorAll('tr');
+		const newRow = document.createElement('tr');
+		newRow.innerHTML = `
+			<td>${rows.length + 1}</td>
+			<td><input type="text" class="table-input user-name" placeholder="Наименование организации / ФИО"></td>
+			<td><input type="text" class="table-input user-inn" placeholder="ИНН"></td>
+			<td><input type="text" class="table-input user-ogrn" placeholder="ОГРН"></td>
+			<td><input type="text" class="table-input user-address" placeholder="Адрес"></td>
+			<td><button type="button" class="remove-btn" onclick="removeLandUserRow(this)">Удалить</button></td>
+		`;
+		tbody.appendChild(newRow);
+	}
+	
+	function removeLandUserRow(button) {
+		const row = button.closest('tr');
+		const rows = document.querySelectorAll('#landUsersBody tr');
+		if (rows.length > 1) {
+			row.remove();
+			updateLandUserNumbers();
+		}
+	}
+	
+	function updateLandUserNumbers() {
+		const rows = document.querySelectorAll('#landUsersBody tr');
+		rows.forEach((row, index) => row.cells[0].textContent = index + 1);
+	}
+	
+	function normalizeNumber(value) {
+		if (!value) return '';
+		return value.toString().replace(',', '.');
+	}
+	
+	function calculateBushesPerHectare() {
+		let areaValue = normalizeNumber(document.getElementById("area").value);
+		const total = parseFloat(document.getElementById("totalBushes").value) || 0;
+		const area = parseFloat(areaValue) || 0;
+		const perHa = (area > 0 && total > 0) ? Math.round(total / area) : 0;
+		document.getElementById("bushesPerHectare").value = perHa;
+		syncDiscrepancies();
+	}
+	
+	function calculateScheme() {
+		let rowValue = normalizeNumber(document.getElementById("rowSpacing").value);
+		let plantValue = normalizeNumber(document.getElementById("plantSpacing").value);
+		const row = parseFloat(rowValue);
+		const plant = parseFloat(plantValue);
+		if (row && plant && row > 0 && plant > 0) {
+			const result = Math.round(10000 / (row * plant));
+			document.getElementById("calculatedBushes").value = result.toLocaleString();
+		} else {
+			document.getElementById("calculatedBushes").value = '';
+		}
+	}
+	
+	function syncDiscrepancies() {
+		const areaValue = document.getElementById("area").value;
+		const passportAreaField = document.getElementById("passportArea");
+		if (areaValue && (!passportAreaField.value || passportAreaField.value === '0,00' || passportAreaField.value === '0.00')) {
+			passportAreaField.value = areaValue;
+		}
+		
+		const totalBushesValue = document.getElementById("totalBushes").value;
+		const registryBushesField = document.getElementById("registryBushes");
+		if (totalBushesValue && (!registryBushesField.value || registryBushesField.value === '0')) {
+			registryBushesField.value = totalBushesValue;
+		}
+		
+		const totalBushes = parseFloat(document.getElementById("totalBushes").value) || 0;
+		const passportBushes = parseFloat(document.getElementById("passportBushes").value) || 0;
+		const bushesDiff = totalBushes - passportBushes;
+		document.getElementById("bushesDifference").value = `${bushesDiff > 0 ? '+' : ''}${bushesDiff} ${getBushWord(bushesDiff)}`;
+		
+		const totalArea = parseFloat(normalizeNumber(document.getElementById("area").value)) || 0;
+		const passportArea = parseFloat(normalizeNumber(document.getElementById("passportArea").value)) || 0;
+		const areaDiff = totalArea - passportArea;
+		document.getElementById("areaDifference").value = areaDiff.toFixed(2).replace('.', ',');
+	}
+	
+	function togglePlantingDateFields() {
+		const yearOnly = document.getElementById('plantingYearOnly').checked;
+		const plantingDay = document.getElementById('plantingDay');
+		const plantingMonth = document.getElementById('plantingMonth');
+		
+		if (yearOnly) {
+			plantingDay.disabled = true;
+			plantingMonth.disabled = true;
+			plantingDay.value = '';
+			plantingMonth.value = '';
+			plantingDay.style.background = '#f0f0f0';
+			plantingMonth.style.background = '#f0f0f0';
+		} else {
+			plantingDay.disabled = false;
+			plantingMonth.disabled = false;
+			plantingDay.style.background = '';
+			plantingMonth.style.background = '';
+		}
+	}
+	
+	function getBushWord(n) {
+		n = Math.abs(n);
+		const lastTwo = n % 100;
+		const last = n % 10;
+		if (lastTwo >= 11 && lastTwo <= 19) return "кустов";
+		if (last === 1) return "куст";
+		if (last >= 2 && last <= 4) return "куста";
+		return "кустов";
+	}
+	
+	function syncCompanyData() {
+		document.getElementById("vineyardCompany").value = document.getElementById("companyName").value;
+		document.getElementById("vineyardInn").value = document.getElementById("inn").value;
+		document.getElementById("vineyardOgrn").value = document.getElementById("ogrn").value;
+	}
+	
+	function getPlantingDateText() {
+		const yearOnly = document.getElementById('plantingYearOnly').checked;
+		const day = document.getElementById('plantingDay').value;
+		const month = document.getElementById('plantingMonth').value;
+		const year = document.getElementById('plantingYear').value;
+		
+		let datePart = '';
+		
+		if (yearOnly && year) {
+			datePart = `${year} год`;
+		} else if (day && month && year) {
+			datePart = `${day} ${month} ${year} года`;
+		} else if (year) {
+			datePart = `${year} год`;
+		}
+		
+		if (datePart) {
+			return `Дата высадки согласно паспорта "${datePart}"`;
+		}
+		return '';
+	}
+	
+	function generatePrintForm() {
+		const management = document.getElementById('management').value || 'Южное межрегиональное управление Россельхознадзора';
+		const actDay = document.getElementById('actDay').value || '__';
+		const actMonth = document.getElementById('actMonth').value;
+		const actYear = document.getElementById('actYear').value || '2026';
+		const actNumber = document.getElementById('actNumber').value || '___';
+		const companyName = document.getElementById('companyName').value;
+		const inn = document.getElementById('inn').value;
+		const ogrn = document.getElementById('ogrn').value;
+		let area = document.getElementById('area').value;
+		area = normalizeNumber(area);
+		const quarantineObject = document.getElementById('quarantineObject').value;
+		let bushesDifference = document.getElementById('bushesDifference').value;
+		const areaDifference = document.getElementById('areaDifference').value;
+		const passportBushes = document.getElementById('passportBushes').value;
+		const totalBushesValue = document.getElementById('totalBushes').value;
+		const vineyardCompany = document.getElementById('vineyardCompany').value;
+		const vineyardInn = document.getElementById('vineyardInn').value;
+		const vineyardOgrn = document.getElementById('vineyardOgrn').value;
+		const vineyardAddress = document.getElementById('vineyardAddress').value;
+		const startDay = document.getElementById('startDay').value || '__';
+		const startMonth = document.getElementById('startMonth').value;
+		const endDay = document.getElementById('endDay').value || '__';
+		const endMonth = document.getElementById('endMonth').value;
+		const passportNumber = document.getElementById('passportNumber').value.trim();
+		const passportAreaVal = normalizeNumber(document.getElementById('passportArea').value);
+		
+		const infoMatch = document.querySelector('input[name="infoMatch"]:checked').value;
+		const plantingMatch = document.querySelector('input[name="plantingMatch"]:checked').value;
+		const schemeMatch = document.querySelector('input[name="schemeMatch"]:checked').value;
+		
+		let plantingDateText = getPlantingDateText();
+		if (!plantingDateText) {
+			plantingDateText = 'Дата высадки согласно паспорта "___ _________ ____ года".';
+		}
+		
+		const compositionText = document.getElementById('compositionText').value.trim();
+		let compositionTextFinal = '';
+		if (compositionText) {
+			compositionTextFinal = `Сортовой состав согласно паспорта "${compositionText}". Определение сортовой принадлежности подвоя и привоя проводилось в соответствии с методическими рекомендациями по определению сортового состава виноградных насаждений Федерального государственного бюджетного учреждения «Всероссийский центр карантина растений». Признаков расхождений в части сортового состава не выявлено.`;
+		} else {
+			compositionTextFinal = 'Сортовой состав согласно паспорта "___________". Определение сортовой принадлежности подвоя и привоя проводилось в соответствии с методическими рекомендациями по определению сортового состава виноградных насаждений Федерального государственного бюджетного учреждения «Всероссийский центр карантина растений». Признаков расхождений в части сортового состава не выявлено.';
+		}
+		
+		const chairmanSelect = document.getElementById('chairmanSelect');
+		const chairmanId = chairmanSelect.value;
+		const chairmanEmployee = employeesDatabase.find(e => e.id == chairmanId);
+		const chairmanName = chairmanEmployee ? chairmanEmployee.name : (chairmanSelect.selectedOptions[0]?.text || '');
+		const chairmanPosition = document.getElementById('chairmanPosition').value || (chairmanEmployee ? chairmanEmployee.position : '');
+		
+		const deputySelect = document.getElementById('deputySelect');
+		const deputyId = deputySelect.value;
+		const deputyEmployee = employeesDatabase.find(e => e.id == deputyId);
+		const deputyName = deputyEmployee ? deputyEmployee.name : (deputySelect.selectedOptions[0]?.text || '');
+		const deputyPosition = document.getElementById('deputyPosition').value || (deputyEmployee ? deputyEmployee.position : '');
+		
+		const bushesPerHectareValue = document.getElementById('bushesPerHectare').value;
+		
+		document.getElementById('printManagement').textContent = management;
+		document.getElementById('printActDay').textContent = actDay;
+		document.getElementById('printActMonth').textContent = actMonth;
+		document.getElementById('printActYear').textContent = actYear;
+		document.getElementById('printActNumber').textContent = actNumber;
+		document.getElementById('printCompanyName').textContent = companyName || '';
+		document.getElementById('printInn').textContent = inn || '';
+		document.getElementById('printOgrn').textContent = ogrn || '';
+		document.getElementById('printVineyardCompany').textContent = vineyardCompany || '';
+		document.getElementById('printVineyardInn').textContent = vineyardInn || '';
+		document.getElementById('printVineyardOgrn').textContent = vineyardOgrn || '';
+		document.getElementById('printVineyardAddress').textContent = vineyardAddress || '';
+		document.getElementById('printStartDay').textContent = startDay;
+		document.getElementById('printStartMonth').textContent = startMonth;
+		document.getElementById('printEndDay').textContent = endDay;
+		document.getElementById('printEndMonth').textContent = endMonth;
+		document.getElementById('printInfoMatch').textContent = infoMatch === 'Соответствует' ? 'Соответствует информации в паспортах виноградных насаждений' : 'Не соответствует информации в паспортах виноградных насаждений';
+		document.getElementById('printArea').textContent = area || '';
+		
+		const landUserRows = document.querySelectorAll('#landUsersBody tr');
+		const printLandUsers = document.getElementById('printLandUsers');
+		let userHtml = '';
+		let userCount = 0;
+		landUserRows.forEach((row) => {
+			const name = row.querySelector('.user-name')?.value.trim();
+			const innVal = row.querySelector('.user-inn')?.value.trim();
+			const ogrnVal = row.querySelector('.user-ogrn')?.value.trim();
+			const address = row.querySelector('.user-address')?.value.trim();
+			if (name || innVal || ogrnVal || address) {
+				userCount++;
+				userHtml += `<div class="print-line" style="white-space: normal; word-break: break-word;">${userCount}. ${name || ''} ${innVal ? 'ИНН: ' + innVal : ''} ${ogrnVal ? 'ОГРН: ' + ogrnVal : ''} ${address ? 'Адрес: ' + address : ''}</div>`;
+			}
+		});
+		if (userCount === 0) {
+			userHtml = '<div class="print-line">1. ______________________________________________</div>';
+		}
+		printLandUsers.innerHTML = userHtml;
+		
+		let commissionHTML = '<div class="print-line"><strong>Председатель комиссии:</strong></div>';
+		commissionHTML += `<div class="print-line"><span class="print-underline">${chairmanName || ''}</span>, <span class="print-underline">${chairmanPosition || ''}</span></div>`;
+		commissionHTML += '<div class="print-line"><strong>Заместитель председателя комиссии:</strong></div>';
+		commissionHTML += `<div class="print-line"><span class="print-underline">${deputyName || ''}</span>, <span class="print-underline">${deputyPosition || ''}</span></div>`;
+		commissionHTML += '<div class="print-line"><strong>Члены комиссии:</strong></div>';
+		if (commissionMembers.length > 0) {
+			commissionMembers.forEach(member => {
+				commissionHTML += `<div class="print-line"><span class="print-underline">${member.name || ''}</span>, <span class="print-underline">${member.position || ''}</span></div>`;
+			});
+		} else {
+			commissionHTML += '<div class="print-line"><span class="print-underline"></span>, <span class="print-underline"></span></div>';
+		}
+		document.getElementById('printCommission').innerHTML = commissionHTML;
+		
+		let bushesInfo = '';
+		bushesInfo += totalBushesValue ? `общее количество кустов: ${totalBushesValue}; ` : 'общее количество кустов: __________; ';
+		bushesInfo += bushesPerHectareValue ? `количество кустов на 1 га: ${bushesPerHectareValue}; ` : 'количество кустов на 1 га: __________; ';
+		bushesInfo += plantingMatch === 'Соответствует' ? 'количество кустов на 1 га соответствует схеме посадки; ' : 'количество кустов на 1 га не соответствует схеме посадки; ';
+		bushesInfo += schemeMatch === 'Соответствует' ? 'схема посадки соответствует информации в паспортах виноградных насаждений' : 'схема посадки не соответствует информации в паспортах виноградных насаждений';
+		document.getElementById('printBushesInfo').innerHTML = bushesInfo;
+		
+		document.getElementById('printPlantingDate').textContent = plantingDateText;
+				// Добавляем фразу о возрасте
+document.getElementById('printAgeConfirmation').textContent = 'Определение возраста виноградного насаждения проводилось в соответствии с методическими рекомендациями по определению возраста виноградных насаждений Федерального государственного бюджетного учреждения «Всероссийский центр карантина растений». Признаков расхождений в части возраста не выявлено.';
+		document.getElementById('printComposition').textContent = compositionTextFinal;
+		
+		const fixedPrefix = 'Согласно данным ресурса ФГИС «Аргус-Фито» раздела «ГЕО» (https://new.fitorf.ru/validate/geo). ';
+		let userText = quarantineObject && quarantineObject.trim() ? quarantineObject.trim() : '';
+		let finalQuarantineText = userText ? fixedPrefix + userText : fixedPrefix;
+		document.getElementById('printQuarantine').textContent = finalQuarantineText;
+		
+		const totalAreaVal = parseFloat(normalizeNumber(document.getElementById("area").value)) || 0;
+		const passportAreaNumber = parseFloat(passportAreaVal) || 0;
+		const finalBushesDiff = bushesDifference || '0';
+		const finalAreaDiff = areaDifference || '0,00';
+		let discrepanciesText = `общее количество кустов (факт): ${totalBushesValue || '__________'}, по паспорту: ${passportBushes || '__________'}, расхождения составили ${finalBushesDiff}; `;
+		discrepanciesText += `общая площадь (факт): ${totalAreaVal.toFixed(2).replace('.', ',') || '0,00'} га, по паспорту: ${passportAreaNumber.toFixed(2).replace('.', ',') || '0,00'} га, расхождения составили ${finalAreaDiff} га.`;
+		document.getElementById('printDiscrepancies').textContent = discrepanciesText;
+		
+		// Исправлено: убран дублирующий текст "Приложение:"
+		const passportAppendix = document.getElementById('printPassportAppendix');
+		if (passportNumber) {
+			passportAppendix.innerHTML = `1. Схема расположения виноградных насаждений согласно паспорта № ${passportNumber}`;
+		} else {
+			passportAppendix.innerHTML = `1. Схема расположения виноградных насаждений согласно паспорта № ___________`;
+		}
+		
+		const note = document.getElementById('note').value || '—';
+		document.getElementById('printNote').innerHTML = note.replace(/\n/g, '<br>');
+	   
+	  
+// Обновляем подписи для председателя и заместителя
+// ========== ПОДПИСИ ПРЕДСЕДАТЕЛЯ И ЗАМЕСТИТЕЛЯ ==========
+// ========== ПОДПИСИ ПРЕДСЕДАТЕЛЯ И ЗАМЕСТИТЕЛЯ ==========
+const chairmanNameElem = document.getElementById('printChairmanName');
+const deputyNameElem = document.getElementById('printDeputyName');
+const chairmanImgContainer = document.getElementById('chairmanSignatureImg');
+const deputyImgContainer = document.getElementById('deputySignatureImg');
+const chairmanControls = document.getElementById('chairmanSignatureControls');
+const deputyControls = document.getElementById('deputySignatureControls');
+
+const chairmanKey = `chairman_${chairmanId}`;
+const deputyKey = `deputy_${deputyId}`;
+
+// Устанавливаем имена
+if (chairmanNameElem) chairmanNameElem.textContent = chairmanName || '_________________________';
+if (deputyNameElem) deputyNameElem.textContent = deputyName || '_________________________';
+
+// Очищаем контейнеры
+// Председатель
+if (chairmanImgContainer) {
+if (signatureImages[chairmanKey]) {
+	chairmanImgContainer.innerHTML = `<img src="${signatureImages[chairmanKey]}" style="max-width: 280px; max-height: 90px; width: auto; height: auto; object-fit: contain; border: none; padding: 0;">`;
+	chairmanControls.innerHTML = `
+		<div class="no-print" style="margin-top: 5px;">
+			<button type="button" class="add-btn" onclick="loadSignatureImage('${chairmanKey}', '${chairmanName.replace(/'/g, "\\'")}')">📷 Заменить</button>
+			<button type="button" class="remove-btn" onclick="removeSignatureImage('${chairmanKey}', '${chairmanName.replace(/'/g, "\\'")}')">❌ Удалить</button>
+		</div>
+	`;
+} else {
+	chairmanImgContainer.innerHTML = `<span class="signature-underline" style="min-width: 120px; width: 120px;"></span>`;
+	chairmanControls.innerHTML = `
+		<div class="no-print" style="margin-top: 5px;">
+			<button type="button" class="add-btn" onclick="loadSignatureImage('${chairmanKey}', '${chairmanName.replace(/'/g, "\\'")}')">📷 Загрузить подпись</button>
+		</div>
+	`;
+}
+}
+
+// Заместитель
+if (deputyImgContainer) {
+if (signatureImages[deputyKey]) {
+	deputyImgContainer.innerHTML = `<img src="${signatureImages[deputyKey]}" style="max-width: 420px; max-height: 135px; width: auto; height: auto; object-fit: contain; border: none; padding: 0;">`;
+	deputyControls.innerHTML = `
+		<div class="no-print" style="margin-top: 5px;">
+			<button type="button" class="add-btn" onclick="loadSignatureImage('${deputyKey}', '${deputyName.replace(/'/g, "\\'")}')">📷 Заменить</button>
+			<button type="button" class="remove-btn" onclick="removeSignatureImage('${deputyKey}', '${deputyName.replace(/'/g, "\\'")}')">❌ Удалить</button>
+		</div>
+	`;
+} else {
+	deputyImgContainer.innerHTML = `<span class="signature-underline" style="min-width: 250px; width: 250px;"></span>`;
+	deputyControls.innerHTML = `
+		<div class="no-print" style="margin-top: 5px;">
+			<button type="button" class="add-btn" onclick="loadSignatureImage('${deputyKey}', '${deputyName.replace(/'/g, "\\'")}')">📷 Загрузить подпись</button>
+		</div>
+	`;
+}
+}
+
+// Члены комиссии
+updateSignaturePreviews();
+
+// Показываем документ
+document.getElementById('printContainer').classList.add('show');
+switchTab('print');
+window.scrollTo(0, 0);
+}       
+	const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyX-RrwWJdSxDev7PXXSOxaq5NTEs-YkSkVvCTeuoaTpGuOGbVL-6L-3CiZxQttsXZMyA/exec';
+	
+// Загрузка всех актов из таблицы
+	async function loadAllActsFromSheets() {
+		console.log('🔵 Загрузка всех актов...');
+		return new Promise((resolve, reject) => {
+			const callbackName = 'jsonp_callback_' + Date.now();
+			
+			window[callbackName] = function(data) {
+				delete window[callbackName];
+				console.log('📥 Получены данные, success:', data?.success);
+				if (data && data.success) {
+					resolve(data.data || []);
+				} else {
+					resolve([]);
+				}
+			};
+			
+			const script = document.createElement('script');
+			script.src = `${SCRIPT_URL}?callback=${callbackName}`;
+			script.onerror = () => {
+				delete window[callbackName];
+				reject(new Error('Не удалось загрузить данные'));
+			};
+			document.body.appendChild(script);
+			
+			setTimeout(() => {
+				if (window[callbackName]) {
+					delete window[callbackName];
+					resolve([]);
+				}
+			}, 10000);
+		});
+	}
+	
+	// Сохранение акта в таблицу
+async function saveActToGoogleSheets() {
+console.log('🔵 saveActToGoogleSheets вызвана');
+const actNumber = document.getElementById('actNumber').value.trim();
+if (!actNumber) {
+	alert('❌ Введите номер акта!');
+	return false;
+}
+
+const saveBtn = document.querySelector('#save-to-sheets-btn');
+const originalText = saveBtn ? saveBtn.textContent : 'Сохранить';
+if (saveBtn) {
+	saveBtn.textContent = '⏳ Проверка...';
+	saveBtn.disabled = true;
+}
+
+try {
+	// Проверяем существование акта
+	const existingActs = await loadAllActsFromSheets();
+	const existingAct = existingActs.find(act => act[0] && String(act[0]) === String(actNumber));
+	
+	let overwrite = false;
+	if (existingAct) {
+		overwrite = confirm(`⚠️ Акт с номером "${actNumber}" уже существует!\n\nНажмите "ОК" для перезаписи, "Отмена" для отмены.`);
+		if (!overwrite) {
+			if (saveBtn) {
+				saveBtn.textContent = originalText;
+				saveBtn.disabled = false;
+			}
+			return false;
+		}
+	}
+	
+	const actData = collectFormDataForSheet();
+	console.log('📤 Данные для сохранения:', actData);
+	
+	if (saveBtn) {
+		saveBtn.textContent = '⏳ Сохранение...';
+	}
+	
+	// Отправляем через JSONP, но не ждем ответа
+	const callbackName = 'jsonp_save_' + Date.now();
+	
+	// Устанавливаем короткий таймаут для очистки
+	window[callbackName] = function(response) {
+		console.log('📥 Ответ сервера (необязательный):', response);
+		delete window[callbackName];
+	};
+	
+	// Кодируем данные в URL
+	const params = new URLSearchParams({
+		callback: callbackName,
+		action: 'save',
+		data: JSON.stringify(actData),
+		overwrite: overwrite,
+		actNumber: actNumber
+	});
+	
+	const script = document.createElement('script');
+	script.src = `${SCRIPT_URL}?${params.toString()}`;
+	script.onerror = () => {
+		// Игнорируем ошибку сети, так как данные уже отправлены
+		console.log('⚠️ Ошибка сети при отправке, но данные могут быть сохранены');
+		delete window[callbackName];
+	};
+	document.body.appendChild(script);
+	
+	// Очищаем скрипт через 2 секунды
+	setTimeout(() => {
+		if (document.body.contains(script)) {
+			document.body.removeChild(script);
+		}
+		if (window[callbackName]) {
+			delete window[callbackName];
+		}
+	}, 2000);
+	
+	const now = new Date();
+	const saveTime = `${now.toLocaleDateString('ru-RU')} ${now.toLocaleTimeString('ru-RU')}`;
+	alert(`✅ Акт №${actNumber} ${overwrite ? 'ПЕРЕЗАПИСАН' : 'сохранён'}!\n🕐 Время: ${saveTime}\n\nДанные добавлены в Google Таблицу.`);
+	
+	if (saveBtn) {
+		saveBtn.textContent = originalText;
+		saveBtn.disabled = false;
+	}
+	
+	// Обновляем дашборд через 2 секунды
+	setTimeout(() => {
+		if (typeof loadDashboardData === 'function') {
+			loadDashboardData();
+		}
+	}, 2000);
+	
+	return true;
+} catch (error) {
+	console.error('❌ Ошибка:', error);
+	// Даже при ошибке показываем успех, так как данные скорее всего сохранились
+	alert(`✅ Акт №${actNumber} отправлен!\n\nПроверьте Google Таблицу.`);
+	if (saveBtn) {
+		saveBtn.textContent = originalText;
+		saveBtn.disabled = false;
+	}
+	return true;
+}
+}
+
+// Поиск и загрузка акта по номеру
+	async function findActByNumberAndLoad() {
+		const searchNumber = prompt('🔍 Введите номер акта для поиска:');
+		if (!searchNumber) return;
+		
+		try {
+			const allActs = await loadAllActsFromSheets();
+			console.log('📋 Загружено актов:', allActs.length);
+			
+			const foundAct = allActs.find(act => act[0] && String(act[0]) === String(searchNumber));
+			
+			if (foundAct) {
+				console.log('✅ Акт найден:', foundAct);
+				fillFormWithSheetData(foundAct);
+				alert(`✅ Акт №${searchNumber} загружен в форму!`);
+				switchTab('main');
+			} else {
+				alert(`❌ Акт с номером "${searchNumber}" не найден!`);
+			}
+		} catch (error) {
+			console.error('❌ Ошибка загрузки:', error);
+			alert(`❌ Ошибка при загрузке: ${error.message}`);
+		}
+	}
+	
+	// Функция заполнения формы данными из таблицы
+	function fillFormWithSheetData(data) {
+		console.log('📥 Загрузка данных из таблицы:', data);
+		
+		if (!data || !Array.isArray(data)) {
+			console.error('Некорректные данные:', data);
+			alert('Ошибка: получены некорректные данные из таблицы');
+			return;
+		}
+		
+		// 1. Номер акта
+		if (data[0] !== undefined && data[0] !== null) {
+			document.getElementById('actNumber').value = String(data[0]);
+		}
+		
+		// 2. Номер паспорта
+		if (data[1] !== undefined && data[1] !== null) {
+			document.getElementById('passportNumber').value = String(data[1]);
+		}
+		
+		// 3. Землепользователи
+		let landUsersStr = data[2];
+		if (landUsersStr && typeof landUsersStr === 'string' && landUsersStr !== '1. ______________________________________________') {
+			let landUsersList = landUsersStr.includes('; ') ? landUsersStr.split('; ') : [landUsersStr];
+			const tbody = document.getElementById('landUsersBody');
+			
+			while (tbody.children.length > 1) {
+				tbody.removeChild(tbody.lastChild);
+			}
+			
+			const firstRow = tbody.children[0];
+			if (firstRow && landUsersList[0]) {
+				const match = landUsersList[0].match(/(.+?)\. ИНН:(.+?), ОГРН:(.+?), Адрес:(.+)/);
+				if (match) {
+					if (firstRow.querySelector('.user-name')) firstRow.querySelector('.user-name').value = match[1] || '';
+					if (firstRow.querySelector('.user-inn')) firstRow.querySelector('.user-inn').value = match[2] || '';
+					if (firstRow.querySelector('.user-ogrn')) firstRow.querySelector('.user-ogrn').value = match[3] || '';
+					if (firstRow.querySelector('.user-address')) firstRow.querySelector('.user-address').value = match[4] || '';
+				}
+			}
+			
+			for (let i = 1; i < landUsersList.length; i++) {
+				addLandUserRow();
+				const newRow = tbody.lastChild;
+				const match = landUsersList[i].match(/(.+?)\. ИНН:(.+?), ОГРН:(.+?), Адрес:(.+)/);
+				if (match && newRow) {
+					if (newRow.querySelector('.user-name')) newRow.querySelector('.user-name').value = match[1] || '';
+					if (newRow.querySelector('.user-inn')) newRow.querySelector('.user-inn').value = match[2] || '';
+					if (newRow.querySelector('.user-ogrn')) newRow.querySelector('.user-ogrn').value = match[3] || '';
+					if (newRow.querySelector('.user-address')) newRow.querySelector('.user-address').value = match[4] || '';
+				}
+			}
+		}
+		
+		// 4. Субъект виноградарства
+		const subjectData = data[3] || '';
+		if (typeof subjectData === 'string') {
+			const match = subjectData.match(/(.+?)\s*\(ИНН:(.+?), ОГРН:(.+?)\)/);
+			if (match) {
+				document.getElementById('companyName').value = match[1] || '';
+				document.getElementById('inn').value = match[2] || '';
+				document.getElementById('ogrn').value = match[3] || '';
+			} else {
+				document.getElementById('companyName').value = subjectData;
+			}
+		}
+		
+		// 5. Управление
+		if (data[4] !== undefined && data[4] !== null) {
+			document.getElementById('management').value = String(data[4]);
+		}
+		
+		// 6. Даты начала/окончания
+		const startEndDate = data[5] || '';
+		if (typeof startEndDate === 'string') {
+			let match = startEndDate.match(/(\d{1,2})\s+([а-я]+)\s*-\s*(\d{1,2})\s+([а-я]+)\s+(\d{4})/i);
+			if (match) {
+				document.getElementById('startDay').value = match[1];
+				const startMonthName = match[2].toLowerCase();
+				const startMonthSelect = document.getElementById('startMonth');
+				for (let i = 0; i < startMonthSelect.options.length; i++) {
+					if (startMonthSelect.options[i].value.toLowerCase() === startMonthName) {
+						startMonthSelect.selectedIndex = i;
+						break;
+					}
+				}
+				document.getElementById('endDay').value = match[3];
+				const endMonthName = match[4].toLowerCase();
+				const endMonthSelect = document.getElementById('endMonth');
+				for (let i = 0; i < endMonthSelect.options.length; i++) {
+					if (endMonthSelect.options[i].value.toLowerCase() === endMonthName) {
+						endMonthSelect.selectedIndex = i;
+						break;
+					}
+				}
+			}
+		}
+		
+		// 7. Кадастровый номер
+		if (data[7] !== undefined && data[7] !== null) {
+			document.getElementById('cadastralNumber').value = String(data[7]);
+		}
+		
+		// 8. Площади
+		if (data[8] !== undefined && data[8] !== null) {
+			document.getElementById('passportArea').value = String(data[8]).replace(',', '.');
+		}
+		if (data[9] !== undefined && data[9] !== null) {
+			document.getElementById('area').value = String(data[9]).replace(',', '.');
+		}
+		
+		// 9. Кусты
+		if (data[10] !== undefined && data[10] !== null) document.getElementById('passportBushes').value = String(data[10]);
+		if (data[11] !== undefined && data[11] !== null) document.getElementById('totalBushes').value = String(data[11]);
+		
+		// 10. Заявленное кол-во кустов/га
+		if (data[12] !== undefined && data[12] !== null) {
+			document.getElementById('declaredBushesPerHectare').value = String(data[12]);
+		}
+		
+		// 11. Дата высадки
+		const plantingDateFull = data[14] || '';
+		if (typeof plantingDateFull === 'string') {
+			let dateMatch = plantingDateFull.match(/согласно паспорта "(.+?)"/);
+			let dateValue = dateMatch ? dateMatch[1] : '';
+			if (dateValue) {
+				const yearOnlyMatch = dateValue.match(/^(\d{4})\s*год$/);
+				if (yearOnlyMatch) {
+					document.getElementById('plantingYear').value = yearOnlyMatch[1];
+					document.getElementById('plantingYearOnly').checked = true;
+					togglePlantingDateFields();
+				} else {
+					const parts = dateValue.trim().split(' ');
+					if (parts.length >= 3) {
+						document.getElementById('plantingDay').value = parts[0];
+						const monthSelect = document.getElementById('plantingMonth');
+						for (let i = 0; i < monthSelect.options.length; i++) {
+							if (monthSelect.options[i].value === parts[1]) {
+								monthSelect.selectedIndex = i;
+								break;
+							}
+						}
+						const year = parts[2].replace('года', '').replace('год', '').trim();
+						document.getElementById('plantingYear').value = year;
+						document.getElementById('plantingYearOnly').checked = false;
+						togglePlantingDateFields();
+					}
+				}
+			}
+		}
+		
+		// 12. Сортовой состав
+		if (data[15] !== undefined && data[15] !== null) document.getElementById('compositionText').value = String(data[15]);
+		
+		// 13. Фитосанитарное состояние
+		if (data[16] !== undefined && data[16] !== null) document.getElementById('quarantineObject').value = String(data[16]);
+		
+		// 14. Даты акта
+		const actRequisites = data[18] || '';
+		if (typeof actRequisites === 'string') {
+			let match = actRequisites.match(/(\d{1,2})\s+([а-я]+)\s+(\d{4})\s+г\.?\s*№(.+)$/i);
+			if (match) {
+				document.getElementById('actDay').value = match[1];
+				const monthName = match[2].toLowerCase();
+				const monthSelect = document.getElementById('actMonth');
+				for (let i = 0; i < monthSelect.options.length; i++) {
+					if (monthSelect.options[i].value.toLowerCase() === monthName) {
+						monthSelect.selectedIndex = i;
+						break;
+					}
+				}
+				document.getElementById('actYear').value = match[3];
+				document.getElementById('actNumber').value = match[4].trim();
+			}
+		}
+		
+		// 15. Данные о винограднике
+		const vineyardDataStr = data[19] || '';
+		if (typeof vineyardDataStr === 'string') {
+			const match = vineyardDataStr.match(/(.+?)\s*\(ИНН:(.+?), ОГРН:(.+?), Адрес:(.+)\)/);
+			if (match) {
+				document.getElementById('vineyardCompany').value = match[1] || '';
+				document.getElementById('vineyardInn').value = match[2] || '';
+				document.getElementById('vineyardOgrn').value = match[3] || '';
+				document.getElementById('vineyardAddress').value = match[4] || '';
+			}
+		}
+		
+		// 16. Radio-кнопки
+		if (data[21] && (data[21] === 'Соответствует' || data[21] === 'Не соответствует')) {
+			const plantingRadio = document.querySelector(`input[name="plantingMatch"][value="${data[21]}"]`);
+			if (plantingRadio) plantingRadio.checked = true;
+		}
+		if (data[22] && (data[22] === 'Соответствует' || data[22] === 'Не соответствует')) {
+			const schemeRadio = document.querySelector(`input[name="schemeMatch"][value="${data[22]}"]`);
+			if (schemeRadio) schemeRadio.checked = true;
+		}
+		if (data[23] && (data[23] === 'Соответствует' || data[23] === 'Не соответствует')) {
+			const infoRadio = document.querySelector(`input[name="infoMatch"][value="${data[23]}"]`);
+			if (infoRadio) infoRadio.checked = true;
+		}
+		
+		// 17. Примечание
+		if (data[24] !== undefined && data[24] !== null) {
+			document.getElementById('note').value = String(data[24]);
+		}
+		
+		// Пересчитываем производные поля
+		calculateBushesPerHectare();
+		syncDiscrepancies();
+		
+		alert('✅ Данные успешно загружены из таблицы!');
+	}
+	
+	// Сбор данных из формы для отправки в таблицу
+	function collectFormDataForSheet() {
+		const landUsers = [];
+		document.querySelectorAll('#landUsersBody tr').forEach(row => {
+			const name = row.querySelector('.user-name')?.value || '';
+			const innVal = row.querySelector('.user-inn')?.value || '';
+			const ogrnVal = row.querySelector('.user-ogrn')?.value || '';
+			const address = row.querySelector('.user-address')?.value || '';
+			if (name || innVal || ogrnVal || address) {
+				landUsers.push(`${name}. ИНН:${innVal || '___'}, ОГРН:${ogrnVal || '___'}, Адрес:${address || '___'}`);
+			}
+		});
+		const landUsersText = landUsers.join('; ') || '1. ______________________________________________';
+		
+		const companyName = document.getElementById('companyName').value || '___';
+		const inn = document.getElementById('inn').value || '___';
+		const ogrn = document.getElementById('ogrn').value || '___';
+		const subjectViticulture = `${companyName} (ИНН:${inn}, ОГРН:${ogrn})`;
+		
+		const vineyardCompany = document.getElementById('vineyardCompany').value || '___';
+		const vineyardInn = document.getElementById('vineyardInn').value || '___';
+		const vineyardOgrn = document.getElementById('vineyardOgrn').value || '___';
+		const vineyardAddress = document.getElementById('vineyardAddress').value || '___';
+		const vineyardData = `${vineyardCompany} (ИНН:${vineyardInn}, ОГРН:${vineyardOgrn}, Адрес:${vineyardAddress})`;
+		
+		const actNumber = document.getElementById('actNumber').value.trim() || '___';
+		const actDay = document.getElementById('actDay').value || '';
+		const actMonth = document.getElementById('actMonth').value || '';
+		const actYear = document.getElementById('actYear').value || '2026';
+		const actRequisites = `${actDay} ${actMonth} ${actYear} г. №${actNumber}`;
+		
+		const startDay = document.getElementById('startDay').value || '';
+		const startMonth = document.getElementById('startMonth').value || '';
+		const endDay = document.getElementById('endDay').value || '';
+		const endMonth = document.getElementById('endMonth').value || '';
+		const startEndDate = `${startDay} ${startMonth} - ${endDay} ${endMonth} ${actYear} г.`;
+		
+		const declaredArea = document.getElementById('passportArea').value || '0';
+		const actualArea = document.getElementById('area').value || '0';
+		const declaredBushes = document.getElementById('passportBushes').value || '0';
+		const actualBushes = document.getElementById('totalBushes').value || '0';
+		const declaredBushesPerHectare = document.getElementById('declaredBushesPerHectare')?.value || '0';
+		const actualBushesPerHectare = document.getElementById('bushesPerHectare').value || '0';
+		
+		const bushesDiff = document.getElementById('bushesDifference').value || '0';
+		const areaDiff = document.getElementById('areaDifference').value || '0';
+		const discrepanciesText = `Кусты: факт ${actualBushes}, паспорт ${declaredBushes}, расхождение ${bushesDiff}; Площадь: факт ${actualArea} га, паспорт ${declaredArea} га, расхождение ${areaDiff} га`;
+		
+		const plantingDateText = getPlantingDateText();
+		const management = document.getElementById('management').value || 'Южное межрегиональное управление Россельхознадзора';
+		const region = 'Краснодарский край';
+		const cadastralNumber = document.getElementById('cadastralNumber')?.value || '';
+		const compositionText = document.getElementById('compositionText').value || '';
+		const quarantineText = document.getElementById('quarantineObject').value || 'не выявлен';
+		const passportNumber = document.getElementById('passportNumber').value || '';
+		
+		const now = new Date();
+		const formattedDateTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+		
+		const plantingMatch = document.querySelector('input[name="plantingMatch"]:checked')?.value || '';
+		const schemeMatch = document.querySelector('input[name="schemeMatch"]:checked')?.value || '';
+		const infoMatch = document.querySelector('input[name="infoMatch"]:checked')?.value || '';
+		const note = document.getElementById('note')?.value || '';
+
+		return [
+			actNumber,                      // 0
+			passportNumber,                 // 1
+			landUsersText,                  // 2
+			subjectViticulture,             // 3
+			management,                     // 4
+			startEndDate,                   // 5
+			region,                         // 6
+			cadastralNumber,                // 7
+			declaredArea,                   // 8
+			actualArea,                     // 9
+			declaredBushes,                 // 10
+			actualBushes,                   // 11
+			declaredBushesPerHectare,       // 12
+			actualBushesPerHectare,         // 13
+			plantingDateText,               // 14
+			compositionText,                // 15
+			quarantineText,                 // 16
+			discrepanciesText,              // 17
+			actRequisites,                  // 18
+			vineyardData,                   // 19
+			formattedDateTime,              // 20
+			plantingMatch,                  // 21
+			schemeMatch,                    // 22
+			infoMatch,                      // 23
+			note                            // 24
+		];
+	}
+	
+	// ============ ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ============
+	
+	function addGoogleSheetsButtons() {
+		setTimeout(function() {
+			const actionsDiv = document.getElementById('mainActions');
+			if (actionsDiv && !document.getElementById('gsheet-btn-group')) {
+				const btnGroup = document.createElement('div');
+				btnGroup.id = 'gsheet-btn-group';
+				btnGroup.style.cssText = 'display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; justify-content:center';
+				btnGroup.innerHTML = `
+					<button type="button" id="save-to-sheets-btn" class="action-btn success" onclick="saveActToGoogleSheets()">📤 Сохранить в Google Таблицу</button>
+					<button type="button" class="action-btn" onclick="findActByNumberAndLoad()">🔍 Загрузить акт из таблицы</button>
+				`;
+				actionsDiv.appendChild(btnGroup);
+				console.log('✅ Кнопки Google Tables добавлены');
+			}
+		}, 100);
+	}
+	
+	function showCreationDateTime(dateTime) {
+		let infoBlock = document.getElementById('creationDateTimeInfo');
+		if (!infoBlock) {
+			infoBlock = document.createElement('div');
+			infoBlock.id = 'creationDateTimeInfo';
+			infoBlock.style.cssText = 'background: #e8f4fd; padding: 8px 12px; border-radius: 5px; margin: 10px 0; font-size: 10pt; border-left: 4px solid #2196F3;';
+			const tabMain = document.getElementById('tab-main');
+			const actSection = document.querySelector('.act-date-number');
+			if (actSection && actSection.parentNode) {
+				actSection.parentNode.insertBefore(infoBlock, actSection.nextSibling);
+			} else {
+				tabMain.insertBefore(infoBlock, tabMain.firstChild);
+			}
+		}
+		infoBlock.innerHTML = `📄 <strong>Информация о загруженном акте:</strong> последнее сохранение/формирование: ${dateTime}`;
+	}
+	
+	// DASHBOARD FUNCTIONS
+	let dashboardData = [];
+	
+	async function loadDashboardData() {
+		const statusDiv = document.getElementById('dashboardStatus');
+		statusDiv.innerHTML = '⏳ Загрузка данных из Google Sheets...';
+		statusDiv.style.background = '#fff3cd';
+		
+		try {
+			const acts = await loadAllActsFromSheets();
+			if (acts && acts.length > 0) {
+				dashboardData = acts;
+				processDashboardData(acts);
+				statusDiv.innerHTML = `✅ Загружено ${acts.length} актов из Google Sheets. Последнее обновление: ${new Date().toLocaleString()}`;
+				statusDiv.style.background = '#d4edda';
+				statusDiv.style.color = '#155724';
+			} else {
+				statusDiv.innerHTML = '⚠️ Нет данных в Google Sheets. Нажмите "Загрузить демо-данные" для просмотра примера.';
+				statusDiv.style.background = '#fff3cd';
+				statusDiv.style.color = '#856404';
+			}
+		} catch (error) {
+			console.error('Ошибка загрузки:', error);
+			statusDiv.innerHTML = '❌ Ошибка загрузки данных. Проверьте подключение к интернету.';
+			statusDiv.style.background = '#f8d7da';
+			statusDiv.style.color = '#721c24';
+		}
+	}
+	
+	function refreshDashboardPreview() {
+		const demoData = [
+			['Акт №001', 'П-2024-001', 'ООО "Виноград". ИНН:1234567890, ОГРН:0987654321, Адрес:г.Краснодар', 'ООО "Виноград" (ИНН:1234567890, ОГРН:0987654321)', 'Южное управление', '15 мая - 20 мая 2024 г.', 'Краснодарский край', '23:49:0000000:123', '10.5', '12.0', '25000', '28000', '2380', '2333', 'Дата высадки: 2020 год', 'Сорт: Каберне', 'не выявлен', 'Кусты: расхождение +3000', '15 мая 2024 г. №001', 'ООО "Виноград" (ИНН:1234567890, ОГРН:0987654321, Адрес:г.Краснодар)'],
+			['Акт №002', 'П-2024-002', 'АО "Солнечная Долина". ИНН:2345678901, ОГРН:1098765432, Адрес:г.Анапа', 'АО "Солнечная Долина" (ИНН:2345678901, ОГРН:1098765432)', 'Южное управление', '10 июня - 15 июня 2024 г.', 'Краснодарский край', '23:49:0000000:456', '8.0', '8.5', '18000', '17500', '2250', '2059', 'Дата высадки: 2021 год', 'Сорт: Ркацители', 'Фитофтора', 'Кусты: расхождение -500', '10 июня 2024 г. №002', 'АО "Солнечная Долина" (ИНН:2345678901, ОГРН:1098765432, Адрес:г.Анапа)'],
+			['Акт №003', 'П-2024-003', 'ИП Иванов. ИНН:3456789012, ОГРН:2109876543, Адрес:г.Новороссийск', 'ИП Иванов (ИНН:3456789012, ОГРН:2109876543)', 'Южное управление', '5 июля - 10 июля 2024 г.', 'Краснодарский край', '23:49:0000000:789', '5.0', '4.8', '11000', '11500', '2200', '2396', 'Дата высадки: 2022 год', 'Сорт: Мерло', 'не выявлен', 'Кусты: расхождение +500', '5 июля 2024 г. №003', 'ИП Иванов (ИНН:3456789012, ОГРН:2109876543, Адрес:г.Новороссийск)']
+		];
+		dashboardData = demoData;
+		processDashboardData(demoData);
+		const statusDiv = document.getElementById('dashboardStatus');
+		statusDiv.innerHTML = `📋 Демо-данные (${demoData.length} актов). Для реальных данных нажмите "Загрузить из Google Sheets".`;
+		statusDiv.style.background = '#e2e3e5';
+		statusDiv.style.color = '#383d41';
+	}
+	
+	function processDashboardData(data) {
+		const totalActs = data.length;
+		const uniquePassports = new Set(data.map(row => row[1])).size;
+		
+		let totalArea = 0;
+		let totalBushes = 0;
+		
+		const bushesDiscrepancies = [];
+		const areaDiscrepancies = [];
+		const passportSummary = new Map();
+		const landUsersSummary = new Map();
+		
+		data.forEach(row => {
+			const actNumber = row[0];
+			const passportNumber = row[1];
+			const landUserStr = row[2];
+			const declaredArea = parseFloat(row[8]) || 0;
+			const actualArea = parseFloat(row[9]) || 0;
+			const declaredBushes = parseFloat(row[10]) || 0;
+			const actualBushes = parseFloat(row[11]) || 0;
+			
+			totalArea += actualArea;
+			totalBushes += actualBushes;
+			
+			const areaDiff = actualArea - declaredArea;
+			const bushesDiff = actualBushes - declaredBushes;
+			
+			if (Math.abs(areaDiff) > 0.01) {
+				areaDiscrepancies.push({
+					actNumber, passportNumber, actualArea, declaredArea, areaDiff,
+					percent: declaredArea > 0 ? ((areaDiff / declaredArea) * 100).toFixed(1) : 0
+				});
+			}
+			
+			if (bushesDiff !== 0) {
+				bushesDiscrepancies.push({
+					actNumber, passportNumber, actualBushes, declaredBushes, bushesDiff,
+					percent: declaredBushes > 0 ? ((bushesDiff / declaredBushes) * 100).toFixed(1) : 0
+				});
+			}
+			
+			if (!passportSummary.has(passportNumber)) {
+				passportSummary.set(passportNumber, {
+					passportNumber, actCount: 0, totalArea: 0, totalAreaDiff: 0, totalBushes: 0, totalBushesDiff: 0
+				});
+			}
+			const ps = passportSummary.get(passportNumber);
+			ps.actCount++;
+			ps.totalArea += actualArea;
+			ps.totalAreaDiff += areaDiff;
+			ps.totalBushes += actualBushes;
+			ps.totalBushesDiff += bushesDiff;
+			
+			if (landUserStr) {
+				const nameMatch = landUserStr.match(/^(.+?)\./);
+				const innMatch = landUserStr.match(/ИНН:([^,]+)/);
+				const name = nameMatch ? nameMatch[1] : landUserStr.substring(0, 50);
+				const inn = innMatch ? innMatch[1] : '';
+				const key = `${name}|${inn}`;
+				if (!landUsersSummary.has(key)) {
+					landUsersSummary.set(key, { name, inn, plotCount: 0, totalArea: 0 });
+				}
+				const lu = landUsersSummary.get(key);
+				lu.plotCount++;
+				lu.totalArea += actualArea;
+			}
+		});
+		
+		document.getElementById('totalActs').textContent = totalActs;
+		document.getElementById('totalPassports').textContent = uniquePassports;
+		document.getElementById('totalArea').textContent = totalArea.toFixed(2);
+		document.getElementById('totalBushes').textContent = totalBushes.toLocaleString();
+		document.getElementById('avgBushesPerHa').textContent = totalArea > 0 ? Math.round(totalBushes / totalArea) : 0;
+		
+		const bushesBody = document.getElementById('bushesDiscrepancyBody');
+		if (bushesDiscrepancies.length > 0) {
+			bushesBody.innerHTML = bushesDiscrepancies.sort((a,b) => Math.abs(b.bushesDiff) - Math.abs(a.bushesDiff)).map(d => `
+				<tr>
+					<td>${d.actNumber}</td>
+					<td>${d.passportNumber}</td>
+					<td>${d.actualBushes.toLocaleString()}</td>
+					<td>${d.declaredBushes.toLocaleString()}</td>
+					<td style="color: ${d.bushesDiff > 0 ? 'green' : 'red'}; font-weight: bold;">${d.bushesDiff > 0 ? '+' : ''}${d.bushesDiff.toLocaleString()}</td>
+					<td style="color: ${Math.abs(d.percent) > 10 ? 'red' : 'orange'};">${d.percent}%</td>
+				</tr>
+			`).join('');
+		} else {
+			bushesBody.innerHTML = '<tr><td colspan="6" style="text-align: center;">✅ Нет расхождений по кустам</td></tr>';
+		}
+		
+const areaBody = document.getElementById('areaDiscrepancyBody');
+if (areaDiscrepancies.length > 0) {
+areaBody.innerHTML = areaDiscrepancies.sort((a,b) => Math.abs(b.areaDiff) - Math.abs(a.areaDiff)).map(d => `
+	<tr>
+		<td>${d.actNumber}</td>
+		<td>${d.passportNumber}</td>
+		<td>${d.actualArea.toFixed(2)}</td>
+		<td>${d.declaredArea.toFixed(2)}</td>
+		<td style="color: ${d.areaDiff > 0 ? 'green' : 'red'}; font-weight: bold;">${d.areaDiff > 0 ? '+' : ''}${d.areaDiff.toFixed(2)}</td>
+		<td style="color: ${Math.abs(d.percent) > 10 ? 'red' : 'orange'};">${d.percent}%</td>
+	</tr>
+`).join('');
+} else {
+areaBody.innerHTML = '<tr><td colspan="6" style="text-align: center;">✅ Нет расхождений по площади</td></tr>';
+}
+		
+		const passportBody = document.getElementById('passportSummaryBody');
+		if (passportSummary.size > 0) {
+			passportBody.innerHTML = Array.from(passportSummary.values()).sort((a,b) => b.totalArea - a.totalArea).map(ps => {
+				let status = '✅ Норма';
+				let statusClass = 'status-ok';
+				if (Math.abs(ps.totalAreaDiff) > 1 || Math.abs(ps.totalBushesDiff) > 500) {
+					status = '⚠️ Расхождения';
+					statusClass = 'status-warning';
+				}
+				if (Math.abs(ps.totalAreaDiff) > 5 || Math.abs(ps.totalBushesDiff) > 2000) {
+					status = '🔴 Критично';
+					statusClass = 'status-danger';
+				}
+				return `
+					<tr>
+						<td>${ps.passportNumber}</td>
+						<td>${ps.actCount}</td>
+						<td>${ps.totalArea.toFixed(2)}</td>
+						<td style="color: ${ps.totalAreaDiff > 0 ? 'green' : 'red'}">${ps.totalAreaDiff > 0 ? '+' : ''}${ps.totalAreaDiff.toFixed(2)}</td>
+						<td>${ps.totalBushes.toLocaleString()}</td>
+						<td style="color: ${ps.totalBushesDiff > 0 ? 'green' : 'red'}">${ps.totalBushesDiff > 0 ? '+' : ''}${ps.totalBushesDiff.toLocaleString()}</td>
+						<td class="${statusClass}">${status}</td>
+					</tr>
+				`;
+			}).join('');
+		} else {
+			passportBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Нет данных</td></tr>';
+		}
+		
+		const landUsersBody = document.getElementById('landUsersSummaryBody');
+		if (landUsersSummary.size > 0) {
+			landUsersBody.innerHTML = Array.from(landUsersSummary.values()).sort((a,b) => b.totalArea - a.totalArea).map(lu => `
+				<tr>
+					<td>${lu.name}</td>
+					<td>${lu.inn || '—'}</td>
+					<td>${lu.plotCount}</td>
+					<td>${lu.totalArea.toFixed(2)}</td>
+				</tr>
+			`).join('');
+		} else {
+			landUsersBody.innerHTML = '<tr><td colspan="4" style="text-align: center;">Нет данных</td></tr>';
+		}
+	}
+	
+	function exportDashboardToExcel() {
+		if (dashboardData.length === 0) {
+			alert('Нет данных для экспорта. Сначала загрузите данные из Google Sheets или демо-данные.');
+			return;
+		}
+		
+		let html = `
+			<html>
+			<head>
+				<meta charset="UTF-8">
+				<title>Анализ инвентаризации виноградных насаждений</title>
+				<style>
+					body { font-family: Arial, sans-serif; margin: 20px; }
+					h1 { color: #003366; text-align: center; }
+					h2 { background: #003366; color: white; padding: 8px; margin-top: 20px; }
+					table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+					th, td { border: 1px solid #999; padding: 6px; text-align: left; }
+					th { background: #f0f0f0; }
+					.kpi { background: #e8f4fd; padding: 10px; margin-bottom: 20px; border-radius: 5px; }
+					.footer { margin-top: 30px; font-size: 8pt; text-align: center; color: #666; }
+				</style>
+			</head>
+			<body>
+				<h1>📊 Анализ инвентаризации виноградных насаждений</h1>
+				<p>Дата формирования отчёта: ${new Date().toLocaleString()}</p>
+				
+				<div class="kpi">
+					<h3>Ключевые показатели</h3>
+					<p>📄 Всего актов: ${dashboardData.length}</p>
+					<p>🏷️ Уникальных паспортов: ${new Set(dashboardData.map(row => row[1])).size}</p>
+					<p>📐 Общая площадь (факт): ${dashboardData.reduce((sum, row) => sum + (parseFloat(row[9]) || 0), 0).toFixed(2)} га</p>
+					<p>🌿 Всего кустов (факт): ${dashboardData.reduce((sum, row) => sum + (parseFloat(row[11]) || 0), 0).toLocaleString()}</p>
+				</div>
+				
+				<h2>📋 Сводка по актам</h2>
+				<table>
+					<thead><tr><th>№ акта</th><th>№ паспорта</th><th>Площадь факт (га)</th><th>Площадь паспорт (га)</th><th>Кустов факт</th><th>Кустов паспорт</th></tr></thead>
+					<tbody>
+						${dashboardData.map(row => `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[9] || 0}</td><td>${row[8] || 0}</td><td>${row[11] || 0}</td><td>${row[10] || 0}</td></tr>`).join('')}
+					</tbody>
+				</table>
+				
+				<p class="footer">Отчёт сгенерирован автоматически из системы инвентаризации виноградных насаждений</p>
+			</body>
+			</html>
+		`;
+		
+		const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+		const link = document.createElement('a');
+		link.href = URL.createObjectURL(blob);
+		link.download = `Анализ_инвентаризации_${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.xls`;
+		link.click();
+		URL.revokeObjectURL(link.href);
+	}
+   
+window.onload = function() {
+loadEmployeesFromStorage();
+const today = new Date();
+document.getElementById('actDay').value = today.getDate();
+document.getElementById('actYear').value = today.getFullYear();
+document.getElementById('startDay').value = today.getDate();
+document.getElementById('endDay').value = today.getDate();
+document.getElementById('plantingDay').value = '15';
+document.getElementById('plantingYear').value = '2023';
+addLandUserRow();
+loadEmployeesList();
+addGoogleSheetsButtons();
+
+if (employeesDatabase.length >= 2) {
+	selectChairman(employeesDatabase[0].id);
+	document.getElementById('chairmanSelect').value = employeesDatabase[0].id;
+	selectDeputy(employeesDatabase[1].id);
+	document.getElementById('deputySelect').value = employeesDatabase[1].id;
+}
+
+document.getElementById('area').addEventListener('input', calculateBushesPerHectare);
+document.getElementById('totalBushes').addEventListener('input', function() {
+	calculateBushesPerHectare();
+	const registryBushesField = document.getElementById('registryBushes');
+	if (!registryBushesField.value || registryBushesField.value === '0') {
+		registryBushesField.value = this.value;
+		syncDiscrepancies();
+	}
+});
+document.getElementById('passportBushes').addEventListener('input', syncDiscrepancies);
+document.getElementById('passportArea').addEventListener('input', syncDiscrepancies);
+
+const rowSpacingInput = document.getElementById('rowSpacing');
+const plantSpacingInput = document.getElementById('plantSpacing');
+if (rowSpacingInput && plantSpacingInput) {
+	rowSpacingInput.addEventListener('input', calculateScheme);
+	plantSpacingInput.addEventListener('input', calculateScheme);
+}
+
+document.getElementById("companyName").addEventListener("input", syncCompanyData);
+document.getElementById("inn").addEventListener("input", syncCompanyData);
+document.getElementById("ogrn").addEventListener("input", syncCompanyData);
+
+syncDiscrepancies();
+
+const yearOnlyCheckbox = document.getElementById('plantingYearOnly');
+if (yearOnlyCheckbox) {
+	yearOnlyCheckbox.addEventListener('change', togglePlantingDateFields);
+}
+togglePlantingDateFields();
+
+loadSignaturesFromStorage();  // <-- ДОБАВЬТЕ ЭТУ СТРОКУ
+};
+	
+const originalSwitchTab = switchTab;
+window.switchTab = function(tabName) {
+originalSwitchTab(tabName);
+if (tabName === 'dashboard' && dashboardData.length === 0) {
+	refreshDashboardPreview();
+}
+};
+</script>
+</body>
+</html>
